@@ -1,24 +1,37 @@
-<!DOCTYPE html><html lang="en">
+<!DOCTYPE html>
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RK DIGITAL WORLD 2026</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+
+<title>RK DIGITAL WORLD 2026</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<style>
 *{margin:0;padding:0;box-sizing:border-box}
+
 body{
 font-family:Arial,sans-serif;
 background:#080808;
 color:white;
 }
+
 header{
-padding:20px;
+padding:18px;
 background:#111;
 border-bottom:1px solid #c99b36;
 display:flex;
 justify-content:space-between;
 align-items:center;
+flex-wrap:wrap;
+gap:10px;
 }
-.logo{color:#e6bd58;font-size:21px;font-weight:bold}
+
+.logo{color:#e6bd58;font-size:19px;font-weight:bold}
+
 .container{padding:20px;max-width:1100px;margin:auto}
+
 .hero{
 background:linear-gradient(135deg,#191919,#29200c);
 padding:30px 20px;
@@ -26,14 +39,18 @@ border:1px solid #c99b36;
 border-radius:18px;
 margin:20px 0;
 }
+
 .hero h1{color:#e6bd58;margin-bottom:12px}
-.hero p{color:#ddd;line-height:1.6}
+.hero p{color:#ddd;line-height:1.7}
+
 h2{color:#e6bd58;margin:25px 0 15px}
+
 .grid{
 display:grid;
 grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
 gap:15px;
 }
+
 .card{
 background:#151515;
 padding:22px 12px;
@@ -43,10 +60,16 @@ text-align:center;
 cursor:pointer;
 transition:.2s;
 }
-.card:hover{border-color:#e6bd58;transform:translateY(-3px)}
+
+.card:hover{
+border-color:#e6bd58;
+transform:translateY(-3px);
+}
+
 .icon{font-size:30px;margin-bottom:12px}
 .card h3{font-size:15px;color:#e6bd58}
 .card p{font-size:12px;color:#aaa;margin-top:8px}
+
 button{
 background:#d5aa42;
 color:#111;
@@ -57,7 +80,9 @@ font-weight:bold;
 cursor:pointer;
 margin:5px 0;
 }
+
 button:hover{background:#f4d47d}
+
 input{
 width:100%;
 padding:13px;
@@ -67,6 +92,7 @@ border:1px solid #555;
 color:white;
 border-radius:8px;
 }
+
 .panel{
 background:#151515;
 padding:20px;
@@ -74,14 +100,9 @@ border:1px solid #333;
 border-radius:14px;
 margin-top:20px;
 }
+
 .hidden{display:none}
-footer{
-text-align:center;
-padding:25px;
-color:#888;
-margin-top:30px;
-border-top:1px solid #333;
-}
+
 nav{
 display:flex;
 gap:15px;
@@ -89,150 +110,401 @@ overflow-x:auto;
 padding:15px;
 background:#111;
 }
+
 nav a{
 color:#e6bd58;
 text-decoration:none;
 white-space:nowrap;
 font-size:13px;
 }
-</style></head><body><header>
+
+.chatbox{
+background:#101010;
+border:1px solid #c99b36;
+border-radius:15px;
+padding:15px;
+margin-top:15px;
+}
+
+.chat-messages{
+height:350px;
+overflow-y:auto;
+padding:10px;
+background:#080808;
+border-radius:10px;
+margin-bottom:12px;
+}
+
+.msg{
+padding:12px;
+margin:10px 0;
+border-radius:10px;
+line-height:1.6;
+white-space:pre-wrap;
+overflow-wrap:anywhere;
+}
+
+.user-msg{
+background:#202b3a;
+border-left:3px solid #00bfff;
+}
+
+.ai-msg{
+background:#29200c;
+border-left:3px solid #e6bd58;
+}
+
+.chat-input{
+display:flex;
+gap:8px;
+align-items:center;
+}
+
+.chat-input input{margin:0;min-width:0}
+.chat-input button{white-space:nowrap}
+
+footer{
+text-align:center;
+padding:25px;
+color:#888;
+margin-top:30px;
+border-top:1px solid #333;
+}
+
+#chatStatus{color:#aaa;font-size:13px;margin:10px 0}
+
+@media(max-width:480px){
+.logo{font-size:16px}
+.chat-input{flex-direction:column}
+.chat-input input,.chat-input button{width:100%}
+}
+</style>
+</head>
+
+<body>
+
+<header>
 <div class="logo">👑 RK DIGITAL WORLD 2026</div>
 <div id="status">Guest User</div>
-</header><nav>
+</header>
+
+<nav>
 <a href="#home">Home</a>
 <a href="#tools">AI Tools</a>
+<a href="#ai-chat">AI Assistant</a>
 <a href="#learning">Learning</a>
 <a href="#business">Business</a>
 <a href="#gaming">Gaming</a>
 <a href="#account">Account</a>
-</nav><main class="container"><section id="home" class="hero">
+</nav>
+
+<main class="container">
+
+<section id="home" class="hero">
 <h1>WELCOME TO RK DIGITAL WORLD 2026</h1>
 <p>Explore • Learn • Create • Grow</p>
 <p>Your All-in-One Smart Digital Platform.</p>
-</section><section>
+</section>
+
+<section>
 <h2>🚀 Main Dashboard</h2>
-<div class="grid"><div class="card" onclick="go('tools')">
+
+<div class="grid">
+
+<div class="card" onclick="go('tools')">
 <div class="icon">🤖</div>
 <h3>AI Tools</h3>
-<p>Explore AI resources</p>
-</div><div class="card" onclick="go('learning')">
+<p>Explore AI Resources</p>
+</div>
+
+<div class="card" onclick="go('ai-chat')">
+<div class="icon">✨</div>
+<h3>AI Assistant</h3>
+<p>Chat with Gemini AI</p>
+</div>
+
+<div class="card" onclick="go('learning')">
 <div class="icon">📚</div>
 <h3>AI Learning</h3>
-<p>Learn new skills</p>
-</div><div class="card" onclick="go('business')">
+<p>Learn New Skills</p>
+</div>
+
+<div class="card" onclick="go('business')">
 <div class="icon">💼</div>
 <h3>Online Business</h3>
-<p>Business resources</p>
-</div><div class="card" onclick="go('affiliate')">
+<p>Business Resources</p>
+</div>
+
+<div class="card" onclick="go('affiliate')">
 <div class="icon">🔗</div>
 <h3>Affiliate Marketing</h3>
-<p>Affiliate learning</p>
-</div><div class="card" onclick="go('gaming')">
+<p>Affiliate Learning</p>
+</div>
+
+<div class="card" onclick="go('gaming')">
 <div class="icon">🎮</div>
 <h3>Gaming Zone</h3>
-<p>Play mini games</p>
-</div><div class="card" onclick="go('earnings')">
+<p>Play Mini Games</p>
+</div>
+
+<div class="card" onclick="go('earnings')">
 <div class="icon">💰</div>
 <h3>Earnings Tracker</h3>
-<p>Track your income</p>
-</div></div>
-</section><section id="tools">
+<p>Track Your Income</p>
+</div>
+
+</div>
+</section>
+
+<!-- AI TOOLS -->
+
+<section id="tools">
 <h2>🤖 AI Tools</h2>
+
 <div class="grid">
-<div class="card" onclick="openLink('https://chatgpt.com/')">
-<div class="icon">💬</div><h3>AI Chat</h3>
+
+<div class="card" onclick="go('ai-chat')">
+<div class="icon">💬</div>
+<h3>RK AI Chat</h3>
+<p>Chat with AI Assistant</p>
 </div>
+
 <div class="card" onclick="openLink('https://www.canva.com/')">
-<div class="icon">🎨</div><h3>AI Design</h3>
+<div class="icon">🎨</div>
+<h3>AI Design</h3>
 </div>
+
 <div class="card" onclick="openLink('https://www.capcut.com/')">
-<div class="icon">🎬</div><h3>Video Editing</h3>
+<div class="icon">🎬</div>
+<h3>Video Editing</h3>
 </div>
+
 <div class="card" onclick="openLink('https://gemini.google.com/')">
-<div class="icon">✨</div><h3>AI Assistant</h3>
+<div class="icon">✨</div>
+<h3>Google Gemini</h3>
 </div>
+
 </div>
-</section><section id="learning">
+</section>
+
+<!-- AI ASSISTANT -->
+
+<section id="ai-chat">
+
+<h2>✨ RK AI Assistant</h2>
+
+<div class="chatbox">
+
+<h3 style="color:#e6bd58">
+🤖 RK DIGITAL WORLD AI
+</h3>
+
+<p style="color:#aaa;margin:10px 0">
+Powered by Google Gemini AI
+</p>
+
+<div id="chatMessages" class="chat-messages">
+
+<div class="msg ai-msg">
+Welcome to RK DIGITAL WORLD 2026!
+
+I am your AI Assistant.
+
+How can I help you today?
+</div>
+
+</div>
+
+<p id="chatStatus">AI Assistant Ready</p>
+
+<div class="chat-input">
+
+<input
+type="text"
+id="chatInput"
+placeholder="Ask me anything..."
+onkeydown="if(event.key==='Enter') sendMessage()"
+>
+
+<button onclick="sendMessage()" id="sendBtn">
+Send ➤
+</button>
+
+</div>
+
+<button onclick="newChat()">
+＋ New Chat
+</button>
+
+</div>
+</section>
+
+<!-- LEARNING -->
+
+<section id="learning">
+
 <h2>📚 AI Learning</h2>
+
 <div class="grid">
+
 <div class="card" onclick="openLink('https://www.youtube.com/')">
-<div class="icon">▶️</div><h3>Video Learning</h3>
+<div class="icon">▶️</div>
+<h3>Video Learning</h3>
 </div>
+
 <div class="card" onclick="openLink('https://www.freecodecamp.org/')">
-<div class="icon">💻</div><h3>Coding Skills</h3>
+<div class="icon">💻</div>
+<h3>Coding Skills</h3>
 </div>
+
 <div class="card" onclick="openLink('https://skillshop.withgoogle.com/')">
-<div class="icon">🎓</div><h3>Digital Skills</h3>
+<div class="icon">🎓</div>
+<h3>Digital Skills</h3>
 </div>
+
 </div>
-</section><section id="business">
+</section>
+
+<!-- BUSINESS -->
+
+<section id="business">
+
 <h2>💼 Online Business</h2>
+
 <div class="grid">
+
 <div class="card" onclick="openLink('https://www.shopify.com/')">
-<div class="icon">🛍️</div><h3>E-Commerce</h3>
+<div class="icon">🛍️</div>
+<h3>E-Commerce</h3>
 </div>
+
 <div class="card" onclick="openLink('https://www.blogger.com/')">
-<div class="icon">✍️</div><h3>Blogging</h3>
+<div class="icon">✍️</div>
+<h3>Blogging</h3>
 </div>
+
 <div class="card" onclick="openLink('https://www.youtube.com/')">
-<div class="icon">📹</div><h3>Content Creation</h3>
+<div class="icon">📹</div>
+<h3>Content Creation</h3>
 </div>
+
 </div>
-</section><section id="affiliate">
+</section>
+
+<!-- AFFILIATE -->
+
+<section id="affiliate">
+
 <h2>🔗 Affiliate Marketing</h2>
+
 <div class="panel">
+
 <p>Learn affiliate marketing and explore legitimate affiliate programs.</p>
-<p>Note: Earnings depend on approved programs, sales and their terms.</p>
+
+<p style="margin-top:10px">
+Earnings depend on approved programs, sales and their terms.
+</p>
+
 </div>
-</section><section id="gaming">
+</section>
+
+<!-- GAMING -->
+
+<section id="gaming">
+
 <h2>🎮 Gaming Zone</h2>
+
 <div class="panel">
+
 <h3>Number Challenge</h3>
+
 <p>Guess a number between 1 and 5.</p>
-<input type="number" id="guess" min="1" max="5" placeholder="Enter number">
+
+<input type="number" id="guess" min="1" max="5">
+
 <button onclick="playGame()">Play</button>
+
 <p id="gameResult"></p>
+
 </div>
-</section><section id="earnings">
+</section>
+
+<!-- EARNINGS -->
+
+<section id="earnings">
+
 <h2>💰 Earnings Tracker</h2>
+
 <div class="panel">
-<p>Manually record your actual earnings here.</p>
+
+<p>Record your actual earnings.</p>
+
 <input type="number" id="income" placeholder="Enter actual income ₹">
+
 <button onclick="addIncome()">Add Income</button>
+
 <h3 id="total">Total: ₹0</h3>
-<p id="incomeNote">This is a personal tracker, not a payment system.</p>
+
+<p>This is a personal tracker, not a payment system.</p>
+
 </div>
-</section><section id="account">
+</section>
+
+<!-- ACCOUNT -->
+
+<section id="account">
+
 <h2>👤 User Account</h2>
+
 <div class="panel">
+
 <p id="userInfo">Please login or create an account.</p>
+
 <input type="email" id="email" placeholder="Enter Email">
-<input type="password" id="password" placeholder="Enter Password"><button onclick="signup()">Sign Up</button>
+
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="signup()">Sign Up</button>
+
 <button onclick="login()">Login</button>
+
 <button onclick="googleLogin()">Google Login</button>
+
 <button onclick="logout()">Logout</button>
 
 <p id="message"></p>
+
 </div>
-</section></main><footer>
+</section>
+
+</main>
+
+<footer>
+
 <p>👑 RK DIGITAL WORLD 2026</p>
 <p>Explore • Learn • Create • Grow</p>
 <p>© 2026 All Rights Reserved</p>
-</footer><script>
+
+</footer>
+
+<script>
 
 // SUPABASE CONFIGURATION
-const SUPABASE_URL =evbdmapmwlsmsgxuzian
-const SUPABASE_KEY = sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI
 
-let db = null;
+const SUPABASE_URL =
+"https://evbdmapmwlsmsgxuzian.supabase.co";
 
-if(SUPABASE_URL.startsWith("https://") &&
-SUPABASE_KEY.startsWith("sb_publishable_")){
-db = window.supabase.createClient(
+const SUPABASE_KEY =
+"sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI";
+
+const FUNCTION_NAME = "rk-ai-assistant";
+
+const db = window.supabase.createClient(
 SUPABASE_URL,
 SUPABASE_KEY
 );
-}
+
+// NAVIGATION
 
 function go(id){
 document.getElementById(id).scrollIntoView({
@@ -244,16 +516,17 @@ function openLink(url){
 window.open(url,"_blank","noopener");
 }
 
+// ACCOUNT MESSAGES
+
 function showMessage(msg){
 document.getElementById("message").innerText=msg;
 }
 
+// SIGNUP
+
 async function signup(){
-if(!db){
-showMessage("Please configure Supabase first.");
-return;
-}
-const email=document.getElementById("email").value;
+
+const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
 
 if(!email || password.length<6){
@@ -265,31 +538,31 @@ const {error}=await db.auth.signUp({
 email,password
 });
 
-showMessage(error?error.message:"Signup successful. Check your email if confirmation is required.");
+showMessage(
+error ? error.message :
+"Signup successful. Check your email if confirmation is required."
+);
 }
+
+// LOGIN
 
 async function login(){
-if(!db){
-showMessage("Please configure Supabase first.");
-return;
-}
 
-const email=document.getElementById("email").value;
+const email=document.getElementById("email").value.trim();
 const password=document.getElementById("password").value;
 
 const {error}=await db.auth.signInWithPassword({
 email,password
 });
 
-showMessage(error?error.message:"Login successful!");
+showMessage(error ? error.message : "Login successful!");
+
 if(!error) checkUser();
 }
 
+// GOOGLE LOGIN
+
 async function googleLogin(){
-if(!db){
-showMessage("Please configure Supabase first.");
-return;
-}
 
 const {error}=await db.auth.signInWithOAuth({
 provider:"google",
@@ -301,71 +574,221 @@ redirectTo:window.location.origin
 if(error) showMessage(error.message);
 }
 
+// LOGOUT
+
 async function logout(){
-if(!db)return;
+
 const {error}=await db.auth.signOut();
-showMessage(error?"Logout failed": "Logged out successfully.");
+
+showMessage(
+error ? error.message : "Logged out successfully."
+);
+
 checkUser();
 }
 
+// CHECK USER
+
 async function checkUser(){
-if(!db)return;
 
 const {data}=await db.auth.getUser();
+
 const user=data.user;
 
 document.getElementById("status").innerText=
-user?"Logged In":"Guest User";
+user ? "Logged In" : "Guest User";
 
 document.getElementById("userInfo").innerText=
-user?"Welcome "+user.email:"Please login or create an account.";
+user ? "Welcome "+user.email :
+"Please login or create an account.";
 }
 
-if(db){
 db.auth.onAuthStateChange(()=>{
 checkUser();
 });
+
 checkUser();
+
+// AI CHAT
+
+function addChatMessage(message,type){
+
+const box=document.getElementById("chatMessages");
+
+const div=document.createElement("div");
+
+div.className="msg "+(
+type==="user" ? "user-msg" : "ai-msg"
+);
+
+div.textContent=message;
+
+box.appendChild(div);
+
+box.scrollTop=box.scrollHeight;
+}
+
+// SEND AI MESSAGE
+
+async function sendMessage(){
+
+const input=document.getElementById("chatInput");
+
+const button=document.getElementById("sendBtn");
+
+const message=input.value.trim();
+
+if(!message) return;
+
+addChatMessage(message,"user");
+
+input.value="";
+
+button.disabled=true;
+
+button.innerText="Thinking...";
+
+document.getElementById("chatStatus").innerText=
+"Gemini AI is responding...";
+
+try{
+
+const {data,error}=await db.functions.invoke(
+FUNCTION_NAME,
+{
+body:{
+message:message
+}
+}
+);
+
+if(error){
+
+throw new Error(error.message);
+}
+
+if(!data || !data.success){
+
+throw new Error(
+data?.details || data?.error || "AI request failed"
+);
+
+}
+
+addChatMessage(
+data.answer || "No response received.",
+"ai"
+);
+
+document.getElementById("chatStatus").innerText=
+"AI Assistant Ready";
+
+}catch(error){
+
+addChatMessage(
+"Sorry! "+error.message+
+"\nPlease try again.",
+"ai"
+);
+
+document.getElementById("chatStatus").innerText=
+"Connection Error";
+
+}finally{
+
+button.disabled=false;
+
+button.innerText="Send ➤";
+
+input.focus();
+
+}
+}
+
+// NEW CHAT
+
+function newChat(){
+
+const box=document.getElementById("chatMessages");
+
+box.innerHTML="";
+
+addChatMessage(
+"Welcome to RK DIGITAL WORLD 2026! How can I help you?",
+"ai"
+);
+
+document.getElementById("chatStatus").innerText=
+"New Chat Started";
+
 }
 
 // MINI GAME
+
 function playGame(){
-const value=Number(document.getElementById("guess").value);
+
+const value=Number(
+document.getElementById("guess").value
+);
+
 const answer=Math.floor(Math.random()*5)+1;
 
 if(value<1 || value>5){
+
 document.getElementById("gameResult").innerText=
 "Enter a number from 1 to 5.";
+
 return;
+
 }
 
 document.getElementById("gameResult").innerText=
-value===answer?"Congratulations! Correct answer!":"Try again! The answer was "+answer;
+value===answer ?
+"Congratulations! Correct answer!" :
+"Try again! The answer was "+answer;
+
 }
 
-// INCOME TRACKER
-let totalIncome=Number(localStorage.getItem("rkIncome")||0);
+// EARNINGS TRACKER
+
+let totalIncome=Number(
+localStorage.getItem("rkIncome")||0
+);
 
 function updateTotal(){
+
 document.getElementById("total").innerText=
 "Total: ₹"+totalIncome;
+
 }
 
 function addIncome(){
-const amount=Number(document.getElementById("income").value);
+
+const amount=Number(
+document.getElementById("income").value
+);
 
 if(amount<=0 || !Number.isFinite(amount)){
+
 alert("Enter a valid amount.");
+
 return;
+
 }
 
 totalIncome+=amount;
+
 localStorage.setItem("rkIncome",totalIncome);
+
 document.getElementById("income").value="";
+
 updateTotal();
+
 }
 
 updateTotal();
 
-</script></body>
+</script>
+
+</body>
   </html>
