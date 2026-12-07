@@ -1,545 +1,371 @@
-<!DOCTYPE html>
-<html lang="en">
+<!DOCTYPE html><html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-<title>RK DIGITAL WORLD 2026</title>
-
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-<style>
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
+<title>RK DIGITAL WORLD 2026</title><script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+font-family:Arial,sans-serif;
+background:#080808;
+color:white;
 }
-
-body {
-  font-family: Arial, sans-serif;
-  background: #080d1c;
-  color: white;
+header{
+padding:20px;
+background:#111;
+border-bottom:1px solid #c99b36;
+display:flex;
+justify-content:space-between;
+align-items:center;
 }
-
-header {
-  background: #111a32;
-  padding: 20px;
-  text-align: center;
-  border-bottom: 2px solid gold;
+.logo{color:#e6bd58;font-size:21px;font-weight:bold}
+.container{padding:20px;max-width:1100px;margin:auto}
+.hero{
+background:linear-gradient(135deg,#191919,#29200c);
+padding:30px 20px;
+border:1px solid #c99b36;
+border-radius:18px;
+margin:20px 0;
 }
-
-header h1 {
-  color: gold;
-  font-size: 24px;
+.hero h1{color:#e6bd58;margin-bottom:12px}
+.hero p{color:#ddd;line-height:1.6}
+h2{color:#e6bd58;margin:25px 0 15px}
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
+gap:15px;
 }
-
-header p {
-  color: #ccc;
-  margin-top: 8px;
+.card{
+background:#151515;
+padding:22px 12px;
+border:1px solid #333;
+border-radius:14px;
+text-align:center;
+cursor:pointer;
+transition:.2s;
 }
-
-nav {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
-  background: #172340;
-  padding: 12px;
-  gap: 10px;
+.card:hover{border-color:#e6bd58;transform:translateY(-3px)}
+.icon{font-size:30px;margin-bottom:12px}
+.card h3{font-size:15px;color:#e6bd58}
+.card p{font-size:12px;color:#aaa;margin-top:8px}
+button{
+background:#d5aa42;
+color:#111;
+border:0;
+padding:12px 18px;
+border-radius:8px;
+font-weight:bold;
+cursor:pointer;
+margin:5px 0;
 }
-
-nav a {
-  color: white;
-  text-decoration: none;
-  padding: 10px;
+button:hover{background:#f4d47d}
+input{
+width:100%;
+padding:13px;
+margin:8px 0;
+background:#222;
+border:1px solid #555;
+color:white;
+border-radius:8px;
 }
-
-.container {
-  max-width: 1100px;
-  margin: auto;
-  padding: 20px;
+.panel{
+background:#151515;
+padding:20px;
+border:1px solid #333;
+border-radius:14px;
+margin-top:20px;
 }
-
-.card {
-  background: #172340;
-  padding: 20px;
-  margin: 15px 0;
-  border-radius: 15px;
-  border: 1px solid #354568;
+.hidden{display:none}
+footer{
+text-align:center;
+padding:25px;
+color:#888;
+margin-top:30px;
+border-top:1px solid #333;
 }
-
-.card h2 {
-  color: gold;
-  margin-bottom: 12px;
+nav{
+display:flex;
+gap:15px;
+overflow-x:auto;
+padding:15px;
+background:#111;
 }
-
-input {
-  width: 100%;
-  padding: 13px;
-  margin: 8px 0;
-  border-radius: 8px;
-  border: none;
-  background: white;
-  color: black;
+nav a{
+color:#e6bd58;
+text-decoration:none;
+white-space:nowrap;
+font-size:13px;
 }
-
-button {
-  background: gold;
-  color: #111;
-  padding: 12px 18px;
-  border: none;
-  border-radius: 8px;
-  margin: 5px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-button:hover {
-  background: orange;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit,minmax(210px,1fr));
-  gap: 15px;
-}
-
-.feature {
-  background: #202f50;
-  padding: 22px;
-  border-radius: 12px;
-  text-align: center;
-}
-
-.feature h3 {
-  color: gold;
-  margin-bottom: 10px;
-}
-
-#dashboard {
-  display: none;
-}
-
-#status {
-  padding: 12px;
-  margin-top: 12px;
-  color: #38e6a0;
-  overflow-wrap: anywhere;
-}
-
-footer {
-  background: #111a32;
-  text-align: center;
-  padding: 25px;
-  color: #aaa;
-  margin-top: 30px;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-  <h1>RK DIGITAL WORLD 2026</h1>
-  <p>All in One Smart Digital Platform</p>
-</header>
-
-<nav>
-  <a href="#home">Home</a>
-  <a href="#services">Services</a>
-  <a href="#login">Login</a>
-  <a href="#about">About</a>
-</nav>
-
-<div class="container">
-
-<section id="home" class="card">
-  <h2>Welcome to RK DIGITAL WORLD</h2>
-  <p>
-    Explore AI Tools, Digital Learning,
-    Technology and Online Business Resources
-    in one platform.
-  </p>
-</section>
-
-<section id="login" class="card">
-
-<h2>👤 User Login / Signup</h2>
-
-<input type="email" id="email"
-placeholder="Enter your Email">
-
-<input type="password" id="password"
-placeholder="Enter your Password">
-
-<button onclick="signUp()">Sign Up</button>
-
+</style></head><body><header>
+<div class="logo">👑 RK DIGITAL WORLD 2026</div>
+<div id="status">Guest User</div>
+</header><nav>
+<a href="#home">Home</a>
+<a href="#tools">AI Tools</a>
+<a href="#learning">Learning</a>
+<a href="#business">Business</a>
+<a href="#gaming">Gaming</a>
+<a href="#account">Account</a>
+</nav><main class="container"><section id="home" class="hero">
+<h1>WELCOME TO RK DIGITAL WORLD 2026</h1>
+<p>Explore • Learn • Create • Grow</p>
+<p>Your All-in-One Smart Digital Platform.</p>
+</section><section>
+<h2>🚀 Main Dashboard</h2>
+<div class="grid"><div class="card" onclick="go('tools')">
+<div class="icon">🤖</div>
+<h3>AI Tools</h3>
+<p>Explore AI resources</p>
+</div><div class="card" onclick="go('learning')">
+<div class="icon">📚</div>
+<h3>AI Learning</h3>
+<p>Learn new skills</p>
+</div><div class="card" onclick="go('business')">
+<div class="icon">💼</div>
+<h3>Online Business</h3>
+<p>Business resources</p>
+</div><div class="card" onclick="go('affiliate')">
+<div class="icon">🔗</div>
+<h3>Affiliate Marketing</h3>
+<p>Affiliate learning</p>
+</div><div class="card" onclick="go('gaming')">
+<div class="icon">🎮</div>
+<h3>Gaming Zone</h3>
+<p>Play mini games</p>
+</div><div class="card" onclick="go('earnings')">
+<div class="icon">💰</div>
+<h3>Earnings Tracker</h3>
+<p>Track your income</p>
+</div></div>
+</section><section id="tools">
+<h2>🤖 AI Tools</h2>
+<div class="grid">
+<div class="card" onclick="openLink('https://chatgpt.com/')">
+<div class="icon">💬</div><h3>AI Chat</h3>
+</div>
+<div class="card" onclick="openLink('https://www.canva.com/')">
+<div class="icon">🎨</div><h3>AI Design</h3>
+</div>
+<div class="card" onclick="openLink('https://www.capcut.com/')">
+<div class="icon">🎬</div><h3>Video Editing</h3>
+</div>
+<div class="card" onclick="openLink('https://gemini.google.com/')">
+<div class="icon">✨</div><h3>AI Assistant</h3>
+</div>
+</div>
+</section><section id="learning">
+<h2>📚 AI Learning</h2>
+<div class="grid">
+<div class="card" onclick="openLink('https://www.youtube.com/')">
+<div class="icon">▶️</div><h3>Video Learning</h3>
+</div>
+<div class="card" onclick="openLink('https://www.freecodecamp.org/')">
+<div class="icon">💻</div><h3>Coding Skills</h3>
+</div>
+<div class="card" onclick="openLink('https://skillshop.withgoogle.com/')">
+<div class="icon">🎓</div><h3>Digital Skills</h3>
+</div>
+</div>
+</section><section id="business">
+<h2>💼 Online Business</h2>
+<div class="grid">
+<div class="card" onclick="openLink('https://www.shopify.com/')">
+<div class="icon">🛍️</div><h3>E-Commerce</h3>
+</div>
+<div class="card" onclick="openLink('https://www.blogger.com/')">
+<div class="icon">✍️</div><h3>Blogging</h3>
+</div>
+<div class="card" onclick="openLink('https://www.youtube.com/')">
+<div class="icon">📹</div><h3>Content Creation</h3>
+</div>
+</div>
+</section><section id="affiliate">
+<h2>🔗 Affiliate Marketing</h2>
+<div class="panel">
+<p>Learn affiliate marketing and explore legitimate affiliate programs.</p>
+<p>Note: Earnings depend on approved programs, sales and their terms.</p>
+</div>
+</section><section id="gaming">
+<h2>🎮 Gaming Zone</h2>
+<div class="panel">
+<h3>Number Challenge</h3>
+<p>Guess a number between 1 and 5.</p>
+<input type="number" id="guess" min="1" max="5" placeholder="Enter number">
+<button onclick="playGame()">Play</button>
+<p id="gameResult"></p>
+</div>
+</section><section id="earnings">
+<h2>💰 Earnings Tracker</h2>
+<div class="panel">
+<p>Manually record your actual earnings here.</p>
+<input type="number" id="income" placeholder="Enter actual income ₹">
+<button onclick="addIncome()">Add Income</button>
+<h3 id="total">Total: ₹0</h3>
+<p id="incomeNote">This is a personal tracker, not a payment system.</p>
+</div>
+</section><section id="account">
+<h2>👤 User Account</h2>
+<div class="panel">
+<p id="userInfo">Please login or create an account.</p>
+<input type="email" id="email" placeholder="Enter Email">
+<input type="password" id="password" placeholder="Enter Password"><button onclick="signup()">Sign Up</button>
 <button onclick="login()">Login</button>
-
-<button onclick="testConnection()">Test Connection</button>
-
+<button onclick="googleLogin()">Google Login</button>
 <button onclick="logout()">Logout</button>
 
-<p id="status">Please Login or Create Account.</p>
-
-</section>
-
-<section id="dashboard" class="card">
-
-<h2>🎉 Welcome to Your Dashboard</h2>
-
-<p id="userEmail"></p>
-
-<div class="grid">
-
-<div class="feature">
-<h3>🤖 AI Tools</h3>
-<p>Explore AI learning resources.</p>
+<p id="message"></p>
 </div>
-
-<div class="feature">
-<h3>📚 Learning</h3>
-<p>Develop new digital skills.</p>
-</div>
-
-<div class="feature">
-<h3>💼 Online Business</h3>
-<p>Explore business resources.</p>
-</div>
-
-<div class="feature">
-<h3>🌐 Affiliate Marketing</h3>
-<p>Learn affiliate marketing basics.</p>
-</div>
-
-</div>
-
-</section>
-
-<section id="services" class="card">
-
-<h2>Our Services</h2>
-
-<div class="grid">
-
-<div class="feature">
-<h3>AI Technology</h3>
-<p>Discover AI tools and tutorials.</p>
-</div>
-
-<div class="feature">
-<h3>Digital Skills</h3>
-<p>Learn useful online skills.</p>
-</div>
-
-<div class="feature">
-<h3>Education</h3>
-<p>Improve your knowledge.</p>
-</div>
-
-<div class="feature">
-<h3>Digital Business</h3>
-<p>Explore digital opportunities.</p>
-</div>
-
-</div>
-</section>
-
-<section id="about" class="card">
-<h2>About RK DIGITAL WORLD</h2>
-
-<p>
-RK DIGITAL WORLD 2026 is an all-in-one
-digital platform designed to explore
-technology, education, AI tools and
-digital business resources.
-</p>
-
-</section>
-
-</div>
-
-<footer>
-<p>© 2026 RK DIGITAL WORLD</p>
-<p>All Rights Reserved</p>
-</footer>
-
-<script>
+</section></main><footer>
+<p>👑 RK DIGITAL WORLD 2026</p>
+<p>Explore • Learn • Create • Grow</p>
+<p>© 2026 All Rights Reserved</p>
+</footer><script>
 
 // SUPABASE CONFIGURATION
+const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
+const SUPABASE_KEY = "YOUR_SUPABASE_PUBLISHABLE_KEY";
 
-const SUPABASE_URL =
-"https://evbdmapmwlsmsgxuzian.supabase.co";
+let db = null;
 
-const SUPABASE_KEY =
-"sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI";
-
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
+if(SUPABASE_URL.startsWith("https://") &&
+SUPABASE_KEY.startsWith("sb_publishable_")){
+db = window.supabase.createClient(
+SUPABASE_URL,
+SUPABASE_KEY
 );
-
-// STATUS MESSAGE
-
-function showStatus(message) {
-  document.getElementById("status").innerText = message;
 }
 
-// SIGN UP
-
-async function signUp() {
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    showStatus("Please enter Email and Password.");
-    return;
-  }
-
-  if (password.length < 6) {
-    showStatus("Password must contain at least 6 characters.");
-    return;
-  }
-
-  showStatus("Creating your account...");
-
-  const { data, error } =
-    await supabaseClient.auth.signUp({
-      email: email,
-      password: password
-    });
-
-  if (error) {
-    showStatus("Signup Error: " + error.message);
-    return;
-  }
-
-  if (data.session) {
-    showStatus("Signup Successful!");
-    updateDashboard(data.session.user);
-  } else {
-    showStatus("Account created. Please check your email for confirmation.");
-  }
+function go(id){
+document.getElementById(id).scrollIntoView({
+behavior:"smooth"
+});
 }
 
-// LOGIN
-
-async function login() {
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    showStatus("Please enter Email and Password.");
-    return;
-  }
-
-  showStatus("Logging in...");
-
-  const { data, error } =
-    await supabaseClient.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
-
-  if (error) {
-    showStatus("Login Error: " + error.message);
-    return;
-  }
-
-  showStatus("Login Successful!");
-  updateDashboard(data.user);
+function openLink(url){
+window.open(url,"_blank","noopener");
 }
 
-// DASHBOARD
-
-function updateDashboard(user) {
-
-  document.getElementById("dashboard").style.display = "block";
-
-  document.getElementById("userEmail").innerText =
-    "Logged in as: " + user.email;
-
+function showMessage(msg){
+document.getElementById("message").innerText=msg;
 }
 
-// LOGOUT
+async function signup(){
+if(!db){
+showMessage("Please configure Supabase first.");
+return;
+}
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
 
-async function logout() {
-
-  const { error } = await supabaseClient.auth.signOut();
-
-  if (error) {
-    showStatus("Logout Error: " + error.message);
-    return;
-  }
-
-  document.getElementById("dashboard").style.display = "none";
-
-  showStatus("Successfully Logged Out.");
+if(!email || password.length<6){
+showMessage("Enter email and password (minimum 6 characters).");
+return;
 }
 
-// CONNECTION TEST
+const {error}=await db.auth.signUp({
+email,password
+});
 
-async function testConnection() {
-
-  showStatus("Checking Supabase connection...");
-
-  try {
-
-    const response = await fetch(
-      SUPABASE_URL + "/auth/v1/health",
-      {
-        method: "GET",
-        headers: {
-          "apikey": SUPABASE_KEY
-        }
-      }
-    );
-
-    if (response.ok) {
-      showStatus("Supabase Connection Successful!");
-    } else {
-      showStatus("Supabase Response Error: " + response.status);
-    }
-
-  } catch (error) {
-
-    showStatus("Connection Error: " + error.message);
-
-  }
+showMessage(error?error.message:"Signup successful. Check your email if confirmation is required.");
 }
 
-// CHECK EXISTING SESSION
-
-async function checkSession() {
-
-  const { data, error } =
-    await supabaseClient.auth.getSession();
-
-  if (error) {
-    showStatus("Session Error: " + error.message);
-    return;
-  }
-
-  if (data.session) {
-    updateDashboard(data.session.user);
-    showStatus("Welcome Back!");
-  }
-
+async function login(){
+if(!db){
+showMessage("Please configure Supabase first.");
+return;
 }
 
-checkSession();
+const email=document.getElementById("email").value;
+const password=document.getElementById("password").value;
 
-</script>
-<section class="card" id="earning-dashboard"><h2>💰 All-in-One Earning Dashboard</h2><p>Learn digital skills and explore online opportunities.</p><div class="grid"><div class="feature">
-<h3>📝 Online Surveys</h3>
-<p>Explore free survey opportunities.</p>
-<a href="https://www.google.com/search?q=legitimate+paid+survey+platforms+India" target="_blank">Explore Surveys</a>
-</div><div class="feature">
-<h3>🎙️ Voice Recording</h3>
-<p>Explore Kannada voice recording opportunities.</p>
-<a href="https://www.google.com/search?q=Kannada+voice+recording+jobs" target="_blank">Explore Voice Work</a>
-</div><div class="feature">
-<h3>🔗 Affiliate Marketing</h3>
-<p>Learn affiliate marketing.</p>
-<a href="https://affiliate-program.amazon.in/" target="_blank">Amazon Associates</a>
-</div><div class="feature">
-<h3>🎬 YouTube Creator</h3>
-<p>Learn YouTube channel development.</p>
-<a href="https://studio.youtube.com/" target="_blank">YouTube Studio</a>
-</div><div class="feature">
-<h3>🤖 AI Tools</h3>
-<p>Discover AI tools and technology.</p>
-<a href="https://chatgpt.com/" target="_blank">Explore ChatGPT</a>
-</div><div class="feature">
-<h3>💻 Freelancing</h3>
-<p>Learn online professional skills.</p>
-<a href="https://www.linkedin.com/jobs/" target="_blank">Explore Jobs</a>
-</div></div></section>
-<section class="card" id="earning-tracker"><h2>💰 My Earning Tracker</h2><input type="text" id="workName" placeholder="Work Name"><select id="workCategory">
-<option value="Survey">Online Survey</option>
-<option value="YouTube">YouTube</option>
-<option value="Affiliate">Affiliate Marketing</option>
-<option value="Freelancing">Freelancing</option>
-<option value="Voice">Voice Recording</option>
-<option value="Other">Other</option>
-</select><input type="number" id="earningAmount" placeholder="Enter Amount ₹" min="0" step="0.01"><button onclick="addEarning()">Add Earning</button>
+const {error}=await db.auth.signInWithPassword({
+email,password
+});
 
-<h3 id="totalEarning">Total Earnings: ₹0</h3><div id="earningList"></div></section><script>
-let earnings = JSON.parse(
- localStorage.getItem("rkEarnings") || "[]"
-);
-
-function displayEarnings() {
-
- let total = 0;
- let list = "";
-
- earnings.forEach((item,index) => {
-
- total += item.amount;
-
- list += `
- <div class="feature">
- <h3>${escapeText(item.name)}</h3>
- <p>${escapeText(item.category)}</p>
- <p>₹${item.amount.toFixed(2)}</p>
- <button onclick="deleteEarning(${index})">Delete</button>
- </div>
- `;
-
- });
-
- document.getElementById("totalEarning").innerText =
- "Total Earnings: ₹" + total.toFixed(2);
-
- document.getElementById("earningList").innerHTML = list;
-
+showMessage(error?error.message:"Login successful!");
+if(!error) checkUser();
 }
 
-function addEarning() {
-
- const name = document.getElementById("workName").value.trim();
- const category = document.getElementById("workCategory").value;
- const amount = Number(document.getElementById("earningAmount").value);
-
- if (!name || !Number.isFinite(amount) || amount <= 0) {
-   alert("Enter valid work name and amount.");
-   return;
- }
-
- earnings.push({name,category,amount});
-
- localStorage.setItem("rkEarnings",JSON.stringify(earnings));
-
- document.getElementById("workName").value = "";
- document.getElementById("earningAmount").value = "";
-
- displayEarnings();
-
+async function googleLogin(){
+if(!db){
+showMessage("Please configure Supabase first.");
+return;
 }
 
-function deleteEarning(index) {
+const {error}=await db.auth.signInWithOAuth({
+provider:"google",
+options:{
+redirectTo:window.location.origin
+}
+});
 
- earnings.splice(index,1);
-
- localStorage.setItem("rkEarnings",JSON.stringify(earnings));
-
- displayEarnings();
-
+if(error) showMessage(error.message);
 }
 
-function escapeText(value) {
- return String(value).replace(/[&<>"']/g, char => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- }[char]));
+async function logout(){
+if(!db)return;
+const {error}=await db.auth.signOut();
+showMessage(error?"Logout failed": "Logged out successfully.");
+checkUser();
 }
 
-displayEarnings();
-  </script>
-</body>
+async function checkUser(){
+if(!db)return;
+
+const {data}=await db.auth.getUser();
+const user=data.user;
+
+document.getElementById("status").innerText=
+user?"Logged In":"Guest User";
+
+document.getElementById("userInfo").innerText=
+user?"Welcome "+user.email:"Please login or create an account.";
+}
+
+if(db){
+db.auth.onAuthStateChange(()=>{
+checkUser();
+});
+checkUser();
+}
+
+// MINI GAME
+function playGame(){
+const value=Number(document.getElementById("guess").value);
+const answer=Math.floor(Math.random()*5)+1;
+
+if(value<1 || value>5){
+document.getElementById("gameResult").innerText=
+"Enter a number from 1 to 5.";
+return;
+}
+
+document.getElementById("gameResult").innerText=
+value===answer?"Congratulations! Correct answer!":"Try again! The answer was "+answer;
+}
+
+// INCOME TRACKER
+let totalIncome=Number(localStorage.getItem("rkIncome")||0);
+
+function updateTotal(){
+document.getElementById("total").innerText=
+"Total: ₹"+totalIncome;
+}
+
+function addIncome(){
+const amount=Number(document.getElementById("income").value);
+
+if(amount<=0 || !Number.isFinite(amount)){
+alert("Enter a valid amount.");
+return;
+}
+
+totalIncome+=amount;
+localStorage.setItem("rkIncome",totalIncome);
+document.getElementById("income").value="";
+updateTotal();
+}
+
+updateTotal();
+
+</script></body>
   </html>
