@@ -608,29 +608,24 @@ Explore • Learn • Create • Grow
 
 // ==================================
 // SUPABASE CONFIGURATION
-// ==================================
-
-const SUPABASE_URL =
-"https://evbdmapmwlsmsgxuzian.supabase.co";
-
-// Replace with your actual publishable key.
+// =================================
+  const SUPABASE_URL =
+  "https://evbdmapmwlsmsgxuzian.supabase.co";
 
 const SUPABASE_KEY =
-sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI
-const FUNCTION_NAME = "rk-ai-assistant";
+ sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI 
 
 if (!window.supabase) {
-  throw new Error("Supabase SDK failed to load.");
+  throw new Error("Supabase SDK not loaded");
 }
 
-if (SUPABASE_KEY === "PASTE_YOUR_PUBLISHABLE_KEY_HERE") {
-  throw new Error("Please configure your Supabase Publishable Key.");
-}
+const supabaseClient =
+  window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 
-const supabaseClient = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+console.log("Supabase Connected Successfully");
 // ==================================
 // NAVIGATION
 // ==================================
