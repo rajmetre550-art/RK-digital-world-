@@ -652,14 +652,25 @@ document.getElementById("chatStatus").innerText=
 
 try{
 
-const {data,error}=await db.functions.invoke(
-FUNCTION_NAME,
-{
-body:{
-message:message
-}
-}
+const { data, error } = await db.functions.invoke(
+  "rk-ai-assistant",
+  {
+    body: {
+      message: message
+    }
+  }
 );
+
+console.log("AI RESPONSE:", data);
+console.log("AI ERROR:", error);
+
+if (error) {
+  throw new Error(error.message);
+}
+
+if (!data || !data.success) {
+  throw new Error(data?.details || data?.error || "AI request failed");
+}
 
 if(error){
 
