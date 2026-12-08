@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,183 +10,253 @@
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-*{margin:0;padding:0;box-sizing:border-box}
-
-body{
-font-family:Arial,sans-serif;
-background:#080808;
-color:white;
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-header{
-padding:18px;
-background:#111;
-border-bottom:1px solid #c99b36;
-display:flex;
-justify-content:space-between;
-align-items:center;
-flex-wrap:wrap;
-gap:10px;
+body {
+  background: #080808;
+  color: white;
+  font-family: Arial, sans-serif;
 }
 
-.logo{color:#e6bd58;font-size:19px;font-weight:bold}
-
-.container{padding:20px;max-width:1100px;margin:auto}
-
-.hero{
-background:linear-gradient(135deg,#191919,#29200c);
-padding:30px 20px;
-border:1px solid #c99b36;
-border-radius:18px;
-margin:20px 0;
+header {
+  background: #111;
+  border-bottom: 2px solid #d5aa42;
+  padding: 18px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.hero h1{color:#e6bd58;margin-bottom:12px}
-.hero p{color:#ddd;line-height:1.7}
-
-h2{color:#e6bd58;margin:25px 0 15px}
-
-.grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(145px,1fr));
-gap:15px;
+.logo {
+  color: #e6bd58;
+  font-size: 19px;
+  font-weight: bold;
 }
 
-.card{
-background:#151515;
-padding:22px 12px;
-border:1px solid #333;
-border-radius:14px;
-text-align:center;
-cursor:pointer;
-transition:.2s;
+#status {
+  color: #00d99a;
+  font-size: 13px;
 }
 
-.card:hover{
-border-color:#e6bd58;
-transform:translateY(-3px);
+nav {
+  display: flex;
+  gap: 18px;
+  padding: 15px;
+  overflow-x: auto;
+  background: #151515;
+  position: sticky;
+  top: 0;
+  z-index: 10;
 }
 
-.icon{font-size:30px;margin-bottom:12px}
-.card h3{font-size:15px;color:#e6bd58}
-.card p{font-size:12px;color:#aaa;margin-top:8px}
-
-button{
-background:#d5aa42;
-color:#111;
-border:0;
-padding:12px 18px;
-border-radius:8px;
-font-weight:bold;
-cursor:pointer;
-margin:5px 0;
+nav a {
+  color: #e6bd58;
+  text-decoration: none;
+  white-space: nowrap;
+  font-size: 13px;
 }
 
-button:hover{background:#f4d47d}
-
-input{
-width:100%;
-padding:13px;
-margin:8px 0;
-background:#222;
-border:1px solid #555;
-color:white;
-border-radius:8px;
+.container {
+  max-width: 1100px;
+  margin: auto;
+  padding: 18px;
 }
 
-.panel{
-background:#151515;
-padding:20px;
-border:1px solid #333;
-border-radius:14px;
-margin-top:20px;
+.hero {
+  padding: 35px 20px;
+  background: linear-gradient(135deg,#191919,#30230b);
+  border: 1px solid #d5aa42;
+  border-radius: 18px;
+  margin: 20px 0;
 }
 
-.hidden{display:none}
-
-nav{
-display:flex;
-gap:15px;
-overflow-x:auto;
-padding:15px;
-background:#111;
+.hero h1 {
+  color: #e6bd58;
+  margin-bottom: 15px;
 }
 
-nav a{
-color:#e6bd58;
-text-decoration:none;
-white-space:nowrap;
-font-size:13px;
+.hero p {
+  color: #ddd;
+  line-height: 1.8;
 }
 
-.chatbox{
-background:#101010;
-border:1px solid #c99b36;
-border-radius:15px;
-padding:15px;
-margin-top:15px;
+h2 {
+  color: #e6bd58;
+  margin: 30px 0 18px;
 }
 
-.chat-messages{
-height:350px;
-overflow-y:auto;
-padding:10px;
-background:#080808;
-border-radius:10px;
-margin-bottom:12px;
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit,minmax(145px,1fr));
+  gap: 15px;
 }
 
-.msg{
-padding:12px;
-margin:10px 0;
-border-radius:10px;
-line-height:1.6;
-white-space:pre-wrap;
-overflow-wrap:anywhere;
+.card {
+  background: #151515;
+  border: 1px solid #333;
+  border-radius: 14px;
+  padding: 22px 12px;
+  text-align: center;
+  cursor: pointer;
+  transition: .2s;
 }
 
-.user-msg{
-background:#202b3a;
-border-left:3px solid #00bfff;
+.card:hover {
+  border-color: #e6bd58;
+  transform: translateY(-3px);
 }
 
-.ai-msg{
-background:#29200c;
-border-left:3px solid #e6bd58;
+.icon {
+  font-size: 30px;
+  margin-bottom: 12px;
 }
 
-.chat-input{
-display:flex;
-gap:8px;
-align-items:center;
+.card h3 {
+  color: #e6bd58;
+  font-size: 15px;
 }
 
-.chat-input input{margin:0;min-width:0}
-.chat-input button{white-space:nowrap}
-
-footer{
-text-align:center;
-padding:25px;
-color:#888;
-margin-top:30px;
-border-top:1px solid #333;
+.card p {
+  color: #aaa;
+  font-size: 12px;
+  margin-top: 8px;
 }
 
-#chatStatus{color:#aaa;font-size:13px;margin:10px 0}
+.panel {
+  background: #151515;
+  padding: 20px;
+  border: 1px solid #333;
+  border-radius: 14px;
+  margin-top: 15px;
+}
 
-@media(max-width:480px){
-.logo{font-size:16px}
-.chat-input{flex-direction:column}
-.chat-input input,.chat-input button{width:100%}
+button {
+  background: #d5aa42;
+  color: #111;
+  border: none;
+  border-radius: 8px;
+  padding: 12px 18px;
+  margin: 5px 0;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: .5;
+  cursor: not-allowed;
+}
+
+input {
+  width: 100%;
+  background: #222;
+  color: white;
+  border: 1px solid #555;
+  border-radius: 8px;
+  padding: 13px;
+  margin: 8px 0;
+  outline: none;
+}
+
+input:focus {
+  border-color: #e6bd58;
+}
+
+.chatbox {
+  background: #111;
+  border: 1px solid #d5aa42;
+  border-radius: 15px;
+  padding: 15px;
+}
+
+.chat-messages {
+  height: 350px;
+  overflow-y: auto;
+  padding: 10px;
+  background: #080808;
+  border-radius: 10px;
+  margin: 15px 0;
+}
+
+.msg {
+  padding: 12px;
+  margin: 10px 0;
+  border-radius: 10px;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.user-msg {
+  background: #202b3a;
+  border-left: 3px solid #00bfff;
+}
+
+.ai-msg {
+  background: #29200c;
+  border-left: 3px solid #e6bd58;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+}
+
+.chat-input input {
+  flex: 1;
+  min-width: 0;
+}
+
+#chatStatus {
+  color: #aaa;
+  font-size: 13px;
+  margin: 12px 0;
+}
+
+.hidden {
+  display: none;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+  color: #999;
+  border-top: 1px solid #333;
+  margin-top: 40px;
+}
+
+@media(max-width:480px) {
+  .logo {
+    font-size: 16px;
+  }
+
+  .chat-input {
+    flex-direction: column;
+  }
+
+  .chat-input button {
+    width: 100%;
+  }
 }
 </style>
+
 </head>
 
 <body>
 
 <header>
-<div class="logo">👑 RK DIGITAL WORLD 2026</div>
-<div id="status">Guest User</div>
+
+<div class="logo">
+👑 RK DIGITAL WORLD 2026
+</div>
+
+<div id="status">Connecting...</div>
+
 </header>
 
 <nav>
@@ -194,20 +265,31 @@ border-top:1px solid #333;
 <a href="#ai-chat">AI Assistant</a>
 <a href="#learning">Learning</a>
 <a href="#business">Business</a>
+<a href="#affiliate">Affiliate</a>
 <a href="#gaming">Gaming</a>
+<a href="#earnings">Earnings</a>
 <a href="#account">Account</a>
 </nav>
 
 <main class="container">
 
+<!-- HOME -->
+
 <section id="home" class="hero">
+
 <h1>WELCOME TO RK DIGITAL WORLD 2026</h1>
+
 <p>Explore • Learn • Create • Grow</p>
+
 <p>Your All-in-One Smart Digital Platform.</p>
+
 </section>
 
+<!-- DASHBOARD -->
+
 <section>
-<h2>🚀 Main Dashboard</h2>
+
+<h2>🚀 MAIN DASHBOARD</h2>
 
 <div class="grid">
 
@@ -238,7 +320,7 @@ border-top:1px solid #333;
 <div class="card" onclick="go('affiliate')">
 <div class="icon">🔗</div>
 <h3>Affiliate Marketing</h3>
-<p>Affiliate Learning</p>
+<p>Learn Affiliate Skills</p>
 </div>
 
 <div class="card" onclick="go('gaming')">
@@ -259,14 +341,19 @@ border-top:1px solid #333;
 <!-- AI TOOLS -->
 
 <section id="tools">
-<h2>🤖 AI Tools</h2>
+
+<h2>🤖 AI TOOLS</h2>
 
 <div class="grid">
 
-<div class="card" onclick="go('ai-chat')">
+<div class="card" onclick="openLink('https://gemini.google.com/')">
+<div class="icon">✨</div>
+<h3>Google Gemini</h3>
+</div>
+
+<div class="card" onclick="openLink('https://chatgpt.com/')">
 <div class="icon">💬</div>
-<h3>RK AI Chat</h3>
-<p>Chat with AI Assistant</p>
+<h3>ChatGPT</h3>
 </div>
 
 <div class="card" onclick="openLink('https://www.canva.com/')">
@@ -279,19 +366,15 @@ border-top:1px solid #333;
 <h3>Video Editing</h3>
 </div>
 
-<div class="card" onclick="openLink('https://gemini.google.com/')">
-<div class="icon">✨</div>
-<h3>Google Gemini</h3>
 </div>
 
-</div>
 </section>
 
 <!-- AI ASSISTANT -->
 
 <section id="ai-chat">
 
-<h2>✨ RK AI Assistant</h2>
+<h2>✨ RK AI ASSISTANT</h2>
 
 <div class="chatbox">
 
@@ -299,7 +382,7 @@ border-top:1px solid #333;
 🤖 RK DIGITAL WORLD AI
 </h3>
 
-<p style="color:#aaa;margin:10px 0">
+<p style="color:#aaa;margin-top:10px">
 Powered by Google Gemini AI
 </p>
 
@@ -323,27 +406,25 @@ How can I help you today?
 type="text"
 id="chatInput"
 placeholder="Ask me anything..."
-onkeydown="if(event.key==='Enter') sendMessage()"
 >
 
-<button onclick="sendMessage()" id="sendBtn">
+<button id="sendBtn" onclick="sendMessage()">
 Send ➤
 </button>
 
 </div>
 
-<button onclick="newChat()">
-＋ New Chat
-</button>
+<button onclick="newChat()">＋ New Chat</button>
 
 </div>
+
 </section>
 
 <!-- LEARNING -->
 
 <section id="learning">
 
-<h2>📚 AI Learning</h2>
+<h2>📚 AI LEARNING</h2>
 
 <div class="grid">
 
@@ -363,24 +444,25 @@ Send ➤
 </div>
 
 </div>
+
 </section>
 
 <!-- BUSINESS -->
 
 <section id="business">
 
-<h2>💼 Online Business</h2>
+<h2>💼 ONLINE BUSINESS</h2>
 
 <div class="grid">
-
-<div class="card" onclick="openLink('https://www.shopify.com/')">
-<div class="icon">🛍️</div>
-<h3>E-Commerce</h3>
-</div>
 
 <div class="card" onclick="openLink('https://www.blogger.com/')">
 <div class="icon">✍️</div>
 <h3>Blogging</h3>
+</div>
+
+<div class="card" onclick="openLink('https://www.shopify.com/')">
+<div class="icon">🛍️</div>
+<h3>E-Commerce</h3>
 </div>
 
 <div class="card" onclick="openLink('https://www.youtube.com/')">
@@ -389,80 +471,108 @@ Send ➤
 </div>
 
 </div>
+
 </section>
 
 <!-- AFFILIATE -->
 
 <section id="affiliate">
 
-<h2>🔗 Affiliate Marketing</h2>
+<h2>🔗 AFFILIATE MARKETING</h2>
 
 <div class="panel">
 
 <p>Learn affiliate marketing and explore legitimate affiliate programs.</p>
 
-<p style="margin-top:10px">
+<p style="margin-top:12px;color:#aaa">
 Earnings depend on approved programs, sales and their terms.
 </p>
 
 </div>
+
 </section>
 
 <!-- GAMING -->
 
 <section id="gaming">
 
-<h2>🎮 Gaming Zone</h2>
+<h2>🎮 GAMING ZONE</h2>
 
 <div class="panel">
 
 <h3>Number Challenge</h3>
 
-<p>Guess a number between 1 and 5.</p>
+<p style="margin:12px 0">
+Guess a number between 1 and 5.
+</p>
 
-<input type="number" id="guess" min="1" max="5">
+<input
+type="number"
+id="guess"
+min="1"
+max="5"
+placeholder="Enter number"
+>
 
 <button onclick="playGame()">Play</button>
 
 <p id="gameResult"></p>
 
 </div>
+
 </section>
 
 <!-- EARNINGS -->
 
 <section id="earnings">
 
-<h2>💰 Earnings Tracker</h2>
+<h2>💰 EARNINGS TRACKER</h2>
 
 <div class="panel">
 
 <p>Record your actual earnings.</p>
 
-<input type="number" id="income" placeholder="Enter actual income ₹">
+<input
+type="number"
+id="income"
+placeholder="Enter actual income ₹"
+>
 
 <button onclick="addIncome()">Add Income</button>
 
-<h3 id="total">Total: ₹0</h3>
+<h3 id="total" style="color:#e6bd58;margin-top:15px">
+Total: ₹0
+</h3>
 
-<p>This is a personal tracker, not a payment system.</p>
+<p style="color:#aaa;margin-top:10px">
+Personal income tracker. Not a payment system.
+</p>
 
 </div>
+
 </section>
 
 <!-- ACCOUNT -->
 
 <section id="account">
 
-<h2>👤 User Account</h2>
+<h2>👤 USER ACCOUNT</h2>
 
 <div class="panel">
 
 <p id="userInfo">Please login or create an account.</p>
 
-<input type="email" id="email" placeholder="Enter Email">
+<input
+type="email"
+id="email"
+placeholder="Enter Email"
+>
 
-<input type="password" id="password" placeholder="Enter Password">
+<input
+type="password"
+id="password"
+placeholder="Enter Password"
+>
 
 <button onclick="signup()">Sign Up</button>
 
@@ -472,9 +582,10 @@ Earnings depend on approved programs, sales and their terms.
 
 <button onclick="logout()">Logout</button>
 
-<p id="message"></p>
+<p id="accountMessage" style="margin-top:15px;color:#e6bd58"></p>
 
 </div>
+
 </section>
 
 </main>
@@ -482,321 +593,476 @@ Earnings depend on approved programs, sales and their terms.
 <footer>
 
 <p>👑 RK DIGITAL WORLD 2026</p>
-<p>Explore • Learn • Create • Grow</p>
-<p>© 2026 All Rights Reserved</p>
+
+<p style="margin-top:10px">
+Explore • Learn • Create • Grow
+</p>
+
+<p style="margin-top:10px">
+© 2026 All Rights Reserved
+</p>
 
 </footer>
 
 <script>
 
+// ==================================
 // SUPABASE CONFIGURATION
+// ==================================
 
 const SUPABASE_URL =
-https://evbdmapmwlsmsgxuzian
+"https://evbdmapmwlsmsgxuzian.supabase.co";
+
+// Replace with your actual publishable key.
+
 const SUPABASE_KEY =
 sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI
-
 const FUNCTION_NAME = "rk-ai-assistant";
 
+if (!window.supabase) {
+  throw new Error("Supabase SDK failed to load.");
+}
+
+if (SUPABASE_KEY === "PASTE_YOUR_PUBLISHABLE_KEY_HERE") {
+  throw new Error("Please configure your Supabase Publishable Key.");
+}
+
 const db = window.supabase.createClient(
-SUPABASE_URL,
-SUPABASE_KEY
+  SUPABASE_URL,
+  SUPABASE_KEY
 );
 
+// ==================================
 // NAVIGATION
+// ==================================
 
-function go(id){
-document.getElementById(id).scrollIntoView({
-behavior:"smooth"
-});
+function go(id) {
+
+  const section = document.getElementById(id);
+
+  if (section) {
+    section.scrollIntoView({
+      behavior: "smooth"
+    });
+  }
+
 }
 
-function openLink(url){
-window.open(url,"_blank","noopener");
+function openLink(url) {
+  window.open(url, "_blank", "noopener,noreferrer");
 }
 
-// ACCOUNT MESSAGES
+// ==================================
+// ACCOUNT
+// ==================================
 
-function showMessage(msg){
-document.getElementById("message").innerText=msg;
+function showMessage(message) {
+
+  document.getElementById("accountMessage").innerText =
+    message;
+
 }
 
 // SIGNUP
 
-async function signup(){
+async function signup() {
 
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
+  const email =
+    document.getElementById("email").value.trim();
 
-if(!email || password.length<6){
-showMessage("Enter email and password (minimum 6 characters).");
-return;
-}
+  const password =
+    document.getElementById("password").value;
 
-const {error}=await db.auth.signUp({
-email,password
-});
+  if (!email || password.length < 6) {
 
-showMessage(
-error ? error.message :
-"Signup successful. Check your email if confirmation is required."
-);
+    showMessage("Enter email and password (minimum 6 characters).");
+
+    return;
+  }
+
+  try {
+
+    const { data, error } = await db.auth.signUp({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    showMessage(
+      data.session
+        ? "Signup successful!"
+        : "Signup successful. Check your email for confirmation."
+    );
+
+    checkUser();
+
+  } catch (error) {
+
+    showMessage(error.message);
+
+  }
+
 }
 
 // LOGIN
 
-async function login(){
+async function login() {
 
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
+  const email =
+    document.getElementById("email").value.trim();
 
-const {error}=await db.auth.signInWithPassword({
-email,password
-});
+  const password =
+    document.getElementById("password").value;
 
-showMessage(error ? error.message : "Login successful!");
+  if (!email || !password) {
 
-if(!error) checkUser();
+    showMessage("Enter email and password.");
+
+    return;
+  }
+
+  try {
+
+    const { error } = await db.auth.signInWithPassword({
+      email: email,
+      password: password
+    });
+
+    if (error) throw error;
+
+    showMessage("Login successful!");
+
+    await checkUser();
+
+  } catch (error) {
+
+    showMessage(error.message);
+
+  }
+
 }
 
 // GOOGLE LOGIN
 
-async function googleLogin(){
+async function googleLogin() {
 
-const {error}=await db.auth.signInWithOAuth({
-provider:"google",
-options:{
-redirectTo:window.location.origin
-}
-});
+  try {
 
-if(error) showMessage(error.message);
+    const { error } = await db.auth.signInWithOAuth({
+      provider: "google",
+      options: {
+        redirectTo: window.location.origin
+      }
+    });
+
+    if (error) throw error;
+
+  } catch (error) {
+
+    showMessage(error.message);
+
+  }
+
 }
 
 // LOGOUT
 
-async function logout(){
+async function logout() {
 
-const {error}=await db.auth.signOut();
+  try {
 
-showMessage(
-error ? error.message : "Logged out successfully."
-);
+    const { error } = await db.auth.signOut();
 
-checkUser();
+    if (error) throw error;
+
+    showMessage("Logged out successfully.");
+
+    await checkUser();
+
+  } catch (error) {
+
+    showMessage(error.message);
+
+  }
+
 }
 
 // CHECK USER
 
-async function checkUser(){
+async function checkUser() {
 
-const {data}=await db.auth.getUser();
+  try {
 
-const user=data.user;
+    const { data, error } = await db.auth.getUser();
 
-document.getElementById("status").innerText=
-user ? "Logged In" : "Guest User";
+    if (error) throw error;
 
-document.getElementById("userInfo").innerText=
-user ? "Welcome "+user.email :
-"Please login or create an account.";
+    const user = data.user;
+
+    document.getElementById("status").innerText =
+      user ? "Logged In" : "Guest User";
+
+    document.getElementById("userInfo").innerText =
+      user
+        ? "Welcome " + user.email
+        : "Please login or create an account.";
+
+  } catch (error) {
+
+    document.getElementById("status").innerText =
+      "Guest User";
+
+    document.getElementById("userInfo").innerText =
+      "Please login or create an account.";
+
+  }
+
 }
 
-db.auth.onAuthStateChange(()=>{
-checkUser();
+// AUTH STATE
+
+db.auth.onAuthStateChange(() => {
+
+  setTimeout(() => {
+    checkUser();
+  }, 0);
+
 });
 
 checkUser();
 
+// ==================================
 // AI CHAT
+// ==================================
 
-function addChatMessage(message,type){
+function addChatMessage(message, type) {
 
-const box=document.getElementById("chatMessages");
+  const box = document.getElementById("chatMessages");
 
-const div=document.createElement("div");
+  const div = document.createElement("div");
 
-div.className="msg "+(
-type==="user" ? "user-msg" : "ai-msg"
-);
+  div.className =
+    "msg " + (type === "user" ? "user-msg" : "ai-msg");
 
-div.textContent=message;
+  div.textContent = message;
 
-box.appendChild(div);
+  box.appendChild(div);
 
-box.scrollTop=box.scrollHeight;
+  box.scrollTop = box.scrollHeight;
+
 }
 
-// SEND AI MESSAGE
+// SEND MESSAGE
 
-async function sendMessage(){
+async function sendMessage() {
 
-const input=document.getElementById("chatInput");
+  const input = document.getElementById("chatInput");
 
-const button=document.getElementById("sendBtn");
+  const button = document.getElementById("sendBtn");
 
-const message=input.value.trim();
+  const status = document.getElementById("chatStatus");
 
-if(!message) return;
+  const message = input.value.trim();
 
-addChatMessage(message,"user");
+  if (!message || button.disabled) return;
 
-input.value="";
+  addChatMessage(message, "user");
 
-button.disabled=true;
+  input.value = "";
 
-button.innerText="Thinking...";
+  button.disabled = true;
 
-document.getElementById("chatStatus").innerText=
-"Gemini AI is responding...";
+  button.innerText = "Thinking...";
 
-try{
+  status.innerText = "Gemini AI is responding...";
 
-const { data, error } = await db.functions.invoke(
-  "rk-ai-assistant",
-  {
-    body: {
-      message: message
+  try {
+
+    const { data, error } = await db.functions.invoke(
+      FUNCTION_NAME,
+      {
+        body: {
+          message: message
+        }
+      }
+    );
+
+    if (error) {
+
+      let details = error.message;
+
+      if (error.context) {
+        try {
+          const response = await error.context.json();
+
+          details =
+            response.details ||
+            response.error ||
+            details;
+
+        } catch (_) {}
+      }
+
+      throw new Error(details);
+
     }
+
+    if (!data || data.success !== true) {
+
+      throw new Error(
+        data?.details ||
+        data?.error ||
+        "AI request failed."
+      );
+
+    }
+
+    if (!data.answer) {
+
+      throw new Error("AI response is empty.");
+
+    }
+
+    addChatMessage(data.answer, "ai");
+
+    status.innerText = "AI Assistant Ready";
+
+  } catch (error) {
+
+    console.error("RK AI ERROR:", error);
+
+    addChatMessage(
+      "Sorry! " + error.message +
+      "\nPlease try again.",
+      "ai"
+    );
+
+    status.innerText = "Connection Error";
+
+  } finally {
+
+    button.disabled = false;
+
+    button.innerText = "Send ➤";
+
+    input.focus();
+
   }
-);
 
-console.log("AI RESPONSE:", data);
-console.log("AI ERROR:", error);
-
-if (error) {
-  throw new Error(error.message);
-}
-
-if (!data || !data.success) {
-  throw new Error(data?.details || data?.error || "AI request failed");
-}
-
-if(error){
-
-throw new Error(error.message);
-}
-
-if(!data || !data.success){
-
-throw new Error(
-data?.details || data?.error || "AI request failed"
-);
-
-}
-
-addChatMessage(
-data.answer || "No response received.",
-"ai"
-);
-
-document.getElementById("chatStatus").innerText=
-"AI Assistant Ready";
-
-}catch(error){
-
-addChatMessage(
-"Sorry! "+error.message+
-"\nPlease try again.",
-"ai"
-);
-
-document.getElementById("chatStatus").innerText=
-"Connection Error";
-
-}finally{
-
-button.disabled=false;
-
-button.innerText="Send ➤";
-
-input.focus();
-
-}
 }
 
 // NEW CHAT
 
-function newChat(){
+function newChat() {
 
-const box=document.getElementById("chatMessages");
+  const box = document.getElementById("chatMessages");
 
-box.innerHTML="";
+  box.innerHTML = "";
 
-addChatMessage(
-"Welcome to RK DIGITAL WORLD 2026! How can I help you?",
-"ai"
+  addChatMessage(
+    "Welcome to RK DIGITAL WORLD 2026! How can I help you?",
+    "ai"
+  );
+
+  document.getElementById("chatStatus").innerText =
+    "New Chat Started";
+
+}
+
+// ENTER TO SEND
+
+document.getElementById("chatInput").addEventListener(
+  "keydown",
+  function(event) {
+
+    if (event.key === "Enter") {
+      event.preventDefault();
+      sendMessage();
+    }
+
+  }
 );
 
-document.getElementById("chatStatus").innerText=
-"New Chat Started";
+// ==================================
+// GAMING
+// ==================================
+
+function playGame() {
+
+  const value = Number(
+    document.getElementById("guess").value
+  );
+
+  const answer = Math.floor(Math.random() * 5) + 1;
+
+  const result = document.getElementById("gameResult");
+
+  if (!Number.isInteger(value) || value < 1 || value > 5) {
+
+    result.innerText = "Enter a number from 1 to 5.";
+
+    return;
+
+  }
+
+  result.innerText =
+    value === answer
+      ? "Congratulations! Correct answer!"
+      : "Try again! The answer was " + answer;
 
 }
 
-// MINI GAME
-
-function playGame(){
-
-const value=Number(
-document.getElementById("guess").value
-);
-
-const answer=Math.floor(Math.random()*5)+1;
-
-if(value<1 || value>5){
-
-document.getElementById("gameResult").innerText=
-"Enter a number from 1 to 5.";
-
-return;
-
-}
-
-document.getElementById("gameResult").innerText=
-value===answer ?
-"Congratulations! Correct answer!" :
-"Try again! The answer was "+answer;
-
-}
-
+// ==================================
 // EARNINGS TRACKER
+// ==================================
 
-let totalIncome=Number(
-localStorage.getItem("rkIncome")||0
+let totalIncome = Number(
+  localStorage.getItem("rkIncome") || 0
 );
 
-function updateTotal(){
+function updateTotal() {
 
-document.getElementById("total").innerText=
-"Total: ₹"+totalIncome;
+  document.getElementById("total").innerText =
+    "Total: ₹" + totalIncome.toLocaleString("en-IN");
 
 }
 
-function addIncome(){
+function addIncome() {
 
-const amount=Number(
-document.getElementById("income").value
-);
+  const amount = Number(
+    document.getElementById("income").value
+  );
 
-if(amount<=0 || !Number.isFinite(amount)){
+  if (!Number.isFinite(amount) || amount <= 0) {
 
-alert("Enter a valid amount.");
+    alert("Enter a valid amount.");
 
-return;
+    return;
+
+  }
+
+  totalIncome += amount;
+
+  localStorage.setItem(
+    "rkIncome",
+    String(totalIncome)
+  );
+
+  document.getElementById("income").value = "";
+
+  updateTotal();
 
 }
-
-totalIncome+=amount;
-
-localStorage.setItem("rkIncome",totalIncome);
-
-document.getElementById("income").value="";
 
 updateTotal();
 
-}
+// ==================================
+// INITIAL STATUS
+// ==================================
 
-updateTotal();
+document.getElementById("chatStatus").innerText =
+  "AI Assistant Ready";
 
 </script>
 
