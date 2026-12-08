@@ -822,12 +822,8 @@ async function checkUser() {
 
 // AUTH STATE
 
-db.auth.onAuthStateChange(() => {
-
-  setTimeout(() => {
-    checkUser();
-  }, 0);
-
+window.addEventListener("load", async () => {
+  await checkUser();
 });
 
 checkUser();
