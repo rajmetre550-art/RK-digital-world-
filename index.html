@@ -627,11 +627,10 @@ if (SUPABASE_KEY === "PASTE_YOUR_PUBLISHABLE_KEY_HERE") {
   throw new Error("Please configure your Supabase Publishable Key.");
 }
 
-const db = window.supabase.createClient(
+const supabaseClient = window.supabase.createClient(
   SUPABASE_URL,
   SUPABASE_KEY
 );
-
 // ==================================
 // NAVIGATION
 // ==================================
