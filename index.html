@@ -609,16 +609,33 @@ Explore • Learn • Create • Grow
 </footer>
 
 <script>
+// ======================================
+// RK DIGITAL WORLD 2026
+// COMPLETE JAVASCRIPT
+// ======================================
+
+
+// ======================================
+// 1. SUPABASE SETTINGS
+// ======================================
+
 const SUPABASE_URL =
 "https://evbdmapmwlsmsgxuzian.supabase.co";
 
 const SUPABASE_KEY =
-sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI
-
+"sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI";
 const FUNCTION_NAME = "rk-ai-assistant";
 
+
 if (!window.supabase) {
-  throw new Error("Supabase SDK not loaded");
+  throw new Error("Supabase SDK not loaded.");
+}
+
+if (
+  !SUPABASE_KEY ||
+  SUPABASE_KEY === "YOUR_SUPABASE_PUBLISHABLE_KEY"
+) {
+  throw new Error("Add your Supabase Publishable Key.");
 }
 
 const db = window.supabase.createClient(
@@ -627,10 +644,9 @@ const db = window.supabase.createClient(
 );
 
 
-console.log("Supabase Connected Successfully");
-// ==================================
-// NAVIGATION
-// ==================================
+// ======================================
+// 2. NAVIGATION
+// ======================================
 
 function go(id) {
 
@@ -645,21 +661,32 @@ function go(id) {
 }
 
 function openLink(url) {
-  window.open(url, "_blank", "noopener,noreferrer");
+
+  window.open(
+    url,
+    "_blank",
+    "noopener,noreferrer"
+  );
+
 }
 
-// ==================================
-// ACCOUNT
-// ==================================
+
+// ======================================
+// 3. ACCOUNT MESSAGE
+// ======================================
 
 function showMessage(message) {
 
-  document.getElementById("accountMessage").innerText =
-    message;
+  document.getElementById(
+    "accountMessage"
+  ).innerText = message;
 
 }
 
-// SIGNUP
+
+// ======================================
+// 4. SIGN UP
+// ======================================
 
 async function signup() {
 
@@ -671,27 +698,30 @@ async function signup() {
 
   if (!email || password.length < 6) {
 
-    showMessage("Enter email and password (minimum 6 characters).");
+    showMessage(
+      "Enter email and password (minimum 6 characters)."
+    );
 
     return;
   }
 
   try {
 
-    const { data, error } = await db.auth.signUp({
-      email: email,
-      password: password
-    });
+    const { data, error } =
+      await db.auth.signUp({
+        email,
+        password
+      });
 
     if (error) throw error;
 
     showMessage(
       data.session
         ? "Signup successful!"
-        : "Signup successful. Check your email for confirmation."
+        : "Check your email for confirmation."
     );
 
-    checkUser();
+    await checkUser();
 
   } catch (error) {
 
@@ -701,7 +731,10 @@ async function signup() {
 
 }
 
-// LOGIN
+
+// ======================================
+// 5. LOGIN
+// ======================================
 
 async function login() {
 
@@ -720,10 +753,11 @@ async function login() {
 
   try {
 
-    const { error } = await db.auth.signInWithPassword({
-      email: email,
-      password: password
-    });
+    const { error } =
+      await db.auth.signInWithPassword({
+        email,
+        password
+      });
 
     if (error) throw error;
 
@@ -739,18 +773,25 @@ async function login() {
 
 }
 
-// GOOGLE LOGIN
+
+// ======================================
+// 6. GOOGLE LOGIN
+// ======================================
 
 async function googleLogin() {
 
   try {
 
-    const { error } = await db.auth.signInWithOAuth({
-      provider: "google",
-      options: {
-        redirectTo: window.location.origin
-      }
-    });
+    const { error } =
+      await db.auth.signInWithOAuth({
+
+        provider: "google",
+
+        options: {
+          redirectTo: window.location.origin
+        }
+
+      });
 
     if (error) throw error;
 
@@ -762,17 +803,21 @@ async function googleLogin() {
 
 }
 
-// LOGOUT
+
+// ======================================
+// 7. LOGOUT
+// ======================================
 
 async function logout() {
 
   try {
 
-    const { error } = await db.auth.signOut();
+    const { error } =
+      await db.auth.signOut();
 
     if (error) throw error;
 
-    showMessage("Logged out successfully.");
+    showMessage("Logout successful!");
 
     await checkUser();
 
@@ -784,13 +829,17 @@ async function logout() {
 
 }
 
-// CHECK USER
+
+// ======================================
+// 8. CHECK USER
+// ======================================
 
 async function checkUser() {
 
   try {
 
-    const { data, error } = await db.auth.getUser();
+    const { data, error } =
+      await db.auth.getUser();
 
     if (error) throw error;
 
@@ -816,26 +865,33 @@ async function checkUser() {
 
 }
 
-// AUTH STATE
 
-window.addEventListener("load", async () => {
-  await checkUser();
+// ======================================
+// 9. AUTH STATE
+// ======================================
+
+db.auth.onAuthStateChange(() => {
+
+  checkUser();
+
 });
 
-checkUser();
 
-// ==================================
-// AI CHAT
-// ==================================
+// ======================================
+// 10. AI CHAT MESSAGE
+// ======================================
 
 function addChatMessage(message, type) {
 
-  const box = document.getElementById("chatMessages");
+  const box =
+    document.getElementById("chatMessages");
 
-  const div = document.createElement("div");
+  const div =
+    document.createElement("div");
 
   div.className =
-    "msg " + (type === "user" ? "user-msg" : "ai-msg");
+    "msg " +
+    (type === "user" ? "user-msg" : "ai-msg");
 
   div.textContent = message;
 
@@ -845,15 +901,21 @@ function addChatMessage(message, type) {
 
 }
 
-// SEND MESSAGE
+
+// ======================================
+// 11. SEND MESSAGE
+// ======================================
 
 async function sendMessage() {
 
-  const input = document.getElementById("chatInput");
+  const input =
+    document.getElementById("chatInput");
 
-  const button = document.getElementById("sendBtn");
+  const button =
+    document.getElementById("sendBtn");
 
-  const status = document.getElementById("chatStatus");
+  const status =
+    document.getElementById("chatStatus");
 
   const message = input.value.trim();
 
@@ -867,26 +929,31 @@ async function sendMessage() {
 
   button.innerText = "Thinking...";
 
-  status.innerText = "Gemini AI is responding...";
+  status.innerText =
+    "Gemini AI is responding...";
 
   try {
 
-    const { data, error } = await db.functions.invoke(
-      FUNCTION_NAME,
-      {
-        body: {
-          message: message
+    const { data, error } =
+      await db.functions.invoke(
+        FUNCTION_NAME,
+        {
+          body: {
+            message: message
+          }
         }
-      }
-    );
+      );
 
     if (error) {
 
       let details = error.message;
 
       if (error.context) {
+
         try {
-          const response = await error.context.json();
+
+          const response =
+            await error.context.json();
 
           details =
             response.details ||
@@ -894,73 +961,56 @@ async function sendMessage() {
             details;
 
         } catch (_) {}
+
       }
 
       throw new Error(details);
 
     }
 
-    if (!data || data.success !== true) {
+    if (!data) {
+
+      throw new Error("Empty server response.");
+
+    }
+
+    const answer =
+      data.answer ||
+      data.reply ||
+      data.response;
+
+    if (
+      data.success === false ||
+      !answer
+    ) {
 
       throw new Error(
-        data?.details ||
-        data?.error ||
-        "AI request failed."
+        data.details ||
+        data.error ||
+        "AI response is empty."
       );
 
     }
-if (!data.answer) {
 
-  throw new Error("AI response is empty.");
+    addChatMessage(answer, "ai");
 
-}
-
-addChatMessage(data.answer, "ai");
-
-status.innerText = "AI Assistant Ready";
-
-} catch (error) {
-
-  console.error("RK AI ERROR:", error);
-
-  addChatMessage(
-    "Sorry! " + error.message,
-    "ai"
-  );
-
-  status.innerText = "Connection Error";
-
-} finally {
-
-  button.disabled = false;
-
-  button.innerText = "Send ➤";
-
-  input.focus();
-
-}
-
-  }
-    if (!data.answer) {
-
-      throw new Error("AI response is empty.");
-
-    }
-
-    addChatMessage(data.answer, "ai");
-
-    status.innerText = "AI Assistant Ready";
+    status.innerText =
+      "AI Assistant Ready";
 
   } catch (error) {
 
-    console.error("RK AI ERROR:", error);
+    console.error(
+      "RK AI ERROR:",
+      error
+    );
+
     addChatMessage(
-      "Sorry! " + error.message +
-      "Please try again.",
+      "Sorry! " + error.message,
       "ai"
     );
 
-    status.innerText = "Connection Error";
+    status.innerText =
+      "Connection Error";
 
   } finally {
 
@@ -974,27 +1024,15 @@ status.innerText = "AI Assistant Ready";
 
 }
 
-// LOGIN
 
-async function login() {
-
-  const email =
-    document.getElementById("email").value.trim();
-
-  const password =
-    document.getElementById("password").value;
-
-  if (!email || !password) {
-
-    showMessage("Enter email and password.");
-
-    return;
-  }
-// NEW CHAT
+// ======================================
+// 12. NEW CHAT
+// ======================================
 
 function newChat() {
 
-  const box = document.getElementById("chatMessages");
+  const box =
+    document.getElementById("chatMessages");
 
   box.innerHTML = "";
 
@@ -1003,28 +1041,38 @@ function newChat() {
     "ai"
   );
 
-  document.getElementById("chatStatus").innerText =
-    "New Chat Started";
+  document.getElementById(
+    "chatStatus"
+  ).innerText = "New Chat Started";
 
 }
 
-// ENTER TO SEND
 
-document.getElementById("chatInput").addEventListener(
+// ======================================
+// 13. ENTER KEY
+// ======================================
+
+document.getElementById(
+  "chatInput"
+).addEventListener(
   "keydown",
   function(event) {
 
     if (event.key === "Enter") {
+
       event.preventDefault();
+
       sendMessage();
+
     }
 
   }
 );
 
-// ==================================
-// GAMING
-// ==================================
+
+// ======================================
+// 14. GAMING ZONE
+// ======================================
 
 function playGame() {
 
@@ -1032,13 +1080,20 @@ function playGame() {
     document.getElementById("guess").value
   );
 
-  const answer = Math.floor(Math.random() * 5) + 1;
+  const answer =
+    Math.floor(Math.random() * 5) + 1;
 
-  const result = document.getElementById("gameResult");
+  const result =
+    document.getElementById("gameResult");
 
-  if (!Number.isInteger(value) || value < 1 || value > 5) {
+  if (
+    !Number.isInteger(value) ||
+    value < 1 ||
+    value > 5
+  ) {
 
-    result.innerText = "Enter a number from 1 to 5.";
+    result.innerText =
+      "Enter a number from 1 to 5.";
 
     return;
 
@@ -1051,9 +1106,10 @@ function playGame() {
 
 }
 
-// ==================================
-// EARNINGS TRACKER
-// ==================================
+
+// ======================================
+// 15. EARNINGS TRACKER
+// ======================================
 
 let totalIncome = Number(
   localStorage.getItem("rkIncome") || 0
@@ -1061,10 +1117,14 @@ let totalIncome = Number(
 
 function updateTotal() {
 
-  document.getElementById("total").innerText =
-    "Total: ₹" + totalIncome.toLocaleString("en-IN");
+  document.getElementById(
+    "total"
+  ).innerText =
+    "Total: ₹" +
+    totalIncome.toLocaleString("en-IN");
 
 }
+
 
 function addIncome() {
 
@@ -1072,7 +1132,10 @@ function addIncome() {
     document.getElementById("income").value
   );
 
-  if (!Number.isFinite(amount) || amount <= 0) {
+  if (
+    !Number.isFinite(amount) ||
+    amount <= 0
+  ) {
 
     alert("Enter a valid amount.");
 
@@ -1087,25 +1150,34 @@ function addIncome() {
     String(totalIncome)
   );
 
-  document.getElementById("income").value = "";
+  document.getElementById(
+    "income"
+  ).value = "";
 
   updateTotal();
 
 }
 
+
+// ======================================
+// 16. INITIALIZATION
+// ======================================
+
 updateTotal();
-// ==================================
-// INITIAL STATUS
-// ==================================
 
-document.getElementById("chatStatus").innerText =
-  "AI Assistant Ready";
-window.sendMessage = sendMessage;
+document.getElementById(
+  "chatStatus"
+).innerText = "AI Assistant Ready";
 
-console.log("RK AI Send Function Ready");
+checkUser();
 
+console.log(
+  "RK DIGITAL WORLD 2026 READY"
+);
 
-
+console.log(
+  "RK AI Assistant Send Function Ready"
+);
 </script>
 
 </body>
