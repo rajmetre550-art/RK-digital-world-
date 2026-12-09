@@ -937,6 +937,25 @@ async function sendMessage() {
 
 }
 
+
+);
+
+// LOGIN
+
+async function login() {
+
+  const email =
+    document.getElementById("email").value.trim();
+
+  const password =
+    document.getElementById("password").value;
+
+  if (!email || !password) {
+
+    showMessage("Enter email and password.");
+
+    return;
+  }
 // NEW CHAT
 
 function newChat() {
