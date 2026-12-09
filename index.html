@@ -907,7 +907,38 @@ async function sendMessage() {
       );
 
     }
+if (!data.answer) {
 
+  throw new Error("AI response is empty.");
+
+}
+
+addChatMessage(data.answer, "ai");
+
+status.innerText = "AI Assistant Ready";
+
+} catch (error) {
+
+  console.error("RK AI ERROR:", error);
+
+  addChatMessage(
+    "Sorry! " + error.message,
+    "ai"
+  );
+
+  status.innerText = "Connection Error";
+
+} finally {
+
+  button.disabled = false;
+
+  button.innerText = "Send ➤";
+
+  input.focus();
+
+}
+
+  }
     if (!data.answer) {
 
       throw new Error("AI response is empty.");
@@ -940,9 +971,6 @@ async function sendMessage() {
   }
 
 }
-
-
-);
 
 // LOGIN
 
