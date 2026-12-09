@@ -613,8 +613,7 @@ Explore • Learn • Create • Grow
   "https://evbdmapmwlsmsgxuzian.supabase.co";
 
 const SUPABASE_KEY =
-sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI 
-
+sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI
 if (!window.supabase) {
   throw new Error("Supabase SDK not loaded");
 }
@@ -920,10 +919,9 @@ async function sendMessage() {
   } catch (error) {
 
     console.error("RK AI ERROR:", error);
-
     addChatMessage(
       "Sorry! " + error.message +
-      "\nPlease try again.",
+      "Please try again.",
       "ai"
     );
 
