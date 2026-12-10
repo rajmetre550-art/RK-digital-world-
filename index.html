@@ -1,76 +1,592 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>RK DIGITAL WORLD 2026</title>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
 <style>
-:root{--bg:#090909;--panel:#151515;--gold:#e0b650;--gold2:#f5dda0;--text:#f7f4ed;--muted:#aaa397;--line:#383229}
-*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at top,#302411,#090909 48%);color:var(--text);font-family:Arial,sans-serif;min-height:100vh}
-header{position:sticky;top:0;background:#090909ed;border-bottom:1px solid var(--line);padding:16px 5%;display:flex;justify-content:space-between;align-items:center}.brand{font-size:clamp(17px,3vw,24px);font-weight:800;color:var(--gold2)}.tag{font-size:11px;color:var(--muted);margin-top:4px}
-main{max-width:1100px;margin:auto;padding:25px 16px 50px}.hero{text-align:center;padding:30px 8px}.hero h1{font-size:clamp(27px,5vw,45px);color:var(--gold2)}.hero p,.card p,.small{color:var(--muted);line-height:1.5}
-button{border:1px solid #9b7935;border-radius:10px;padding:11px 15px;background:linear-gradient(135deg,#f4d990,#c39436);color:#17120a;font-weight:bold;cursor:pointer}button:disabled{opacity:.55}.secondary{background:#211c12;color:var(--gold2)}
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;margin-bottom:20px}.card,.panel{background:#151515;border:1px solid var(--line);border-radius:15px;padding:18px}.card h3,.panel h2{color:var(--gold2)}.columns{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:16px}
-#chatMessages{height:330px;overflow:auto;background:#0c0c0c;border:1px solid var(--line);border-radius:11px;padding:12px;display:flex;flex-direction:column;gap:10px}.message{max-width:92%;padding:11px 13px;border-radius:12px;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.5}.user{align-self:flex-end;background:#59451f}.ai{align-self:flex-start;background:#242424;border:1px solid #3b352a}
-.composer{display:flex;gap:8px;margin-top:11px}.composer input,.field{width:100%;min-width:0;background:#0b0b0b;border:1px solid #51442a;border-radius:9px;padding:12px;color:white;font-size:15px}
-label{display:block;color:var(--muted);font-size:13px;margin:12px 0 6px}.actions{display:flex;gap:8px;margin-top:12px}.actions button{flex:1}.status{font-size:12px;color:var(--muted);min-height:18px;margin-top:9px;line-height:1.5}.good{color:#72d9a0!important}.bad{color:#ff9292!important}footer{text-align:center;color:#827a6c;border-top:1px solid var(--line);padding:20px;font-size:12px}
-@media(max-width:760px){.columns{grid-template-columns:1fr}.composer{flex-wrap:wrap}.composer button{width:100%}#chatMessages{height:290px}}
+:root {
+  --gold:#f5c542;
+  --bg:#080b12;
+  --card:#151c2a;
+  --text:#ffffff;
+  --muted:#aab3c5;
+}
+* {box-sizing:border-box;scroll-behavior:smooth}
+body {
+  margin:0;
+  background:var(--bg);
+  color:var(--text);
+  font-family:Arial,sans-serif;
+}
+header {
+  background:#101725;
+  padding:18px;
+  border-bottom:1px solid #55451c;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  flex-wrap:wrap;
+}
+.logo {
+  color:var(--gold);
+  font-size:21px;
+  font-weight:bold;
+}
+.container {
+  display:flex;
+  min-height:100vh;
+}
+.sidebar {
+  width:220px;
+  background:#101725;
+  padding:15px;
+}
+.sidebar a {
+  display:block;
+  padding:13px;
+  margin:6px 0;
+  color:white;
+  text-decoration:none;
+  border-radius:9px;
+}
+.sidebar a:hover {
+  background:#302813;
+  color:var(--gold);
+}
+main {
+  flex:1;
+  padding:22px;
+  min-width:0;
+}
+.hero {
+  background:linear-gradient(120deg,#22200f,#18243b);
+  border:1px solid #8c6c20;
+  border-radius:18px;
+  padding:35px 22px;
+  margin-bottom:25px;
+}
+.hero h1 {color:var(--gold)}
+.hero p {color:var(--muted)}
+section {margin-bottom:35px}
+h2 {color:var(--gold)}
+.grid {
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
+  gap:15px;
+}
+.card {
+  background:var(--card);
+  border:1px solid #30394a;
+  border-radius:15px;
+  padding:20px;
+  transition:.2s;
+}
+.card:hover {
+  border-color:var(--gold);
+  transform:translateY(-3px);
+}
+.card h3 {color:var(--gold)}
+.icon {font-size:32px}
+button {
+  background:var(--gold);
+  color:#111;
+  border:0;
+  padding:12px 18px;
+  border-radius:9px;
+  font-weight:bold;
+  cursor:pointer;
+  margin:5px 2px;
+}
+button:hover {background:#ffe18a}
+input,textarea {
+  width:100%;
+  padding:13px;
+  margin:8px 0;
+  border-radius:8px;
+  border:1px solid #424c60;
+  background:#0b111c;
+  color:white;
+}
+.chatbox {
+  height:260px;
+  overflow-y:auto;
+  background:#0b111c;
+  padding:15px;
+  border-radius:12px;
+  border:1px solid #343e50;
+  margin-bottom:12px;
+}
+.msg {
+  padding:11px;
+  margin:8px 0;
+  border-radius:9px;
+  background:#202b3c;
+  overflow-wrap:anywhere;
+}
+.user {border-left:3px solid var(--gold)}
+.ai {border-left:3px solid #42d6a4}
+.status {color:#55dca4;font-size:13px}
+footer {
+  text-align:center;
+  padding:25px;
+  background:#101725;
+  color:var(--muted);
+}
+.mobile-nav {display:none}
+@media(max-width:750px) {
+  .container {display:block}
+  .sidebar {display:none}
+  main {padding:13px}
+  header {gap:10px}
+  .mobile-nav {
+    display:flex;
+    overflow-x:auto;
+    background:#101725;
+    padding:10px;
+    gap:10px;
+  }
+  .mobile-nav a {
+    color:white;
+    text-decoration:none;
+    white-space:nowrap;
+    padding:8px;
+  }
+}
 </style>
 </head>
+
 <body>
-<header><div><div class="brand">RK DIGITAL WORLD 2026</div><div class="tag">ALL IN ONE SMART APP</div></div><button id="logoutBtn" class="secondary" hidden>Logout</button></header>
+
+<header>
+  <div class="logo">👑 RK DIGITAL WORLD 2026</div>
+  <div id="userStatus">Guest User</div>
+</header>
+
+<nav class="mobile-nav">
+  <a href="#home">Home</a>
+  <a href="#tools">AI Tools</a>
+  <a href="#assistant">AI Assistant</a>
+  <a href="#learning">Learning</a>
+  <a href="#business">Business</a>
+  <a href="#affiliate">Affiliate</a>
+  <a href="#gaming">Gaming</a>
+  <a href="#earnings">Earnings</a>
+  <a href="#account">Account</a>
+</nav>
+
+<div class="container">
+
+<aside class="sidebar">
+  <a href="#home">🏠 Home</a>
+  <a href="#tools">✨ AI Tools</a>
+  <a href="#assistant">🤖 AI Assistant</a>
+  <a href="#learning">📚 Learning</a>
+  <a href="#business">💼 Business</a>
+  <a href="#affiliate">🔗 Affiliate</a>
+  <a href="#gaming">🎮 Gaming</a>
+  <a href="#earnings">💰 Earnings</a>
+  <a href="#account">👤 Account</a>
+</aside>
+
 <main>
-<section class="hero"><h1>Explore • Learn • Create • Grow</h1><p>Your all-in-one digital space for AI tools, learning and online skills.</p></section>
-<section class="grid">
-<article class="card"><h3>🤖 AI Assistant</h3><p>Ask questions and get help from your connected AI assistant.</p></article>
-<article class="card"><h3>📚 Online Learning</h3><p>Build useful digital skills step by step.</p></article>
-<article class="card"><h3>✨ AI Tools</h3><p>Explore tools for writing, ideas and productivity.</p></article>
-<article class="card"><h3>🌐 Online Business</h3><p>Learn about websites and digital projects.</p></article>
+
+<section id="home" class="hero">
+  <h1>WELCOME TO RK DIGITAL WORLD 2026</h1>
+  <h3>Explore • Learn • Create • Grow</h3>
+  <p>Your All-in-One Smart Digital Platform.</p>
+  <button onclick="document.getElementById('tools').scrollIntoView()">
+    Explore Now 🚀
+  </button>
 </section>
-<section class="columns">
-<div class="panel"><h2>RK AI Assistant</h2><div id="chatMessages" aria-live="polite"><div class="message ai">Welcome to RK DIGITAL WORLD 2026! I am your AI Assistant. How can I help you today?</div></div>
-<div class="composer"><input id="chatInput" placeholder="Ask me anything..." autocomplete="off" maxlength="4000"><button id="sendBtn">Send ➤</button></div><div id="chatStatus" class="status">AI Assistant Ready</div>
-<div class="actions"><button id="newChatBtn" class="secondary">＋ New Chat</button><button id="clearChatBtn" class="secondary">Clear Chat</button></div></div>
-<aside class="panel"><h2>Account</h2><label for="email">Email</label><input class="field" id="email" type="email" placeholder="Enter your email"><label for="password">Password</label><input class="field" id="password" type="password" placeholder="Enter password"><div class="actions"><button id="signupBtn">Sign Up</button><button id="loginBtn" class="secondary">Login</button></div><div id="authStatus" class="status">Not logged in</div><p class="small">Never place your Supabase service-role key or Gemini secret key in this HTML file.</p></aside>
-</section></main><footer>© 2026 RK DIGITAL WORLD • Explore • Learn • Create • Grow</footer>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<section>
+<h2>🚀 MAIN DASHBOARD</h2>
+<div class="grid">
+
+<div class="card"><div class="icon">🤖</div><h3>AI Tools</h3><p>Explore AI Resources</p></div>
+<div class="card"><div class="icon">✨</div><h3>AI Assistant</h3><p>Chat with Gemini AI</p></div>
+<div class="card"><div class="icon">📚</div><h3>AI Learning</h3><p>Learn New Skills</p></div>
+<div class="card"><div class="icon">💼</div><h3>Online Business</h3><p>Business Resources</p></div>
+<div class="card"><div class="icon">🔗</div><h3>Affiliate Marketing</h3><p>Learn Affiliate Skills</p></div>
+<div class="card"><div class="icon">🎮</div><h3>Gaming Zone</h3><p>Play Mini Games</p></div>
+<div class="card"><div class="icon">💰</div><h3>Earnings Tracker</h3><p>Track Your Income</p></div>
+
+</div>
+</section>
+
+<section id="tools">
+<h2>🤖 AI TOOLS</h2>
+<div class="grid">
+<div class="card"><h3>Google Gemini</h3><p>AI Assistant</p><a href="#assistant"><button>Open</button></a></div>
+<div class="card"><h3>ChatGPT</h3><p>AI Chat Platform</p><a href="https://chatgpt.com" target="_blank"><button>Open</button></a></div>
+<div class="card"><h3>AI Design</h3><p>Creative AI Resources</p></div>
+<div class="card"><h3>Video Editing</h3><p>Video Creation Skills</p></div>
+</div>
+</section>
+
+<section id="assistant">
+<h2>✨ RK AI ASSISTANT</h2>
+<div class="card">
+<h3>🤖 RK DIGITAL WORLD AI</h3>
+<p>Powered by Google Gemini AI</p>
+<div class="chatbox" id="chatBox">
+<div class="msg ai">
+Welcome to RK DIGITAL WORLD 2026!<br>
+I am your AI Assistant.<br>
+How can I help you today?
+</div>
+</div>
+
+<textarea id="chatInput" rows="2"
+placeholder="Ask me anything..."></textarea>
+
+<button id="sendBtn" onclick="sendMessage()">Send ➤</button>
+<button onclick="newChat()">＋ New Chat</button>
+<button onclick="clearChat()">Clear Chat</button>
+
+<p class="status" id="chatStatus">AI Assistant Ready</p>
+</div>
+</section>
+
+<section id="learning">
+<h2>📚 AI LEARNING</h2>
+<div class="grid">
+<div class="card"><h3>▶️ Video Learning</h3></div>
+<div class="card"><h3>💻 Coding Skills</h3></div>
+<div class="card"><h3>🎓 Digital Skills</h3></div>
+</div>
+</section>
+
+<section id="business">
+<h2>💼 ONLINE BUSINESS</h2>
+<div class="grid">
+<div class="card"><h3>✍️ Blogging</h3></div>
+<div class="card"><h3>🛍️ E-Commerce</h3></div>
+<div class="card"><h3>📹 Content Creation</h3></div>
+</div>
+</section>
+
+<section id="affiliate">
+<h2>🔗 AFFILIATE MARKETING</h2>
+<div class="card">
+<p>Learn affiliate marketing and explore legitimate affiliate programs.</p>
+<p>Earnings depend on approved programs, sales and their terms.</p>
+</div>
+</section>
+
+<section id="gaming">
+<h2>🎮 GAMING ZONE</h2>
+<div class="card">
+<h3>Number Challenge</h3>
+<p>Guess a number between 1 and 5.</p>
+<input type="number" id="guess" min="1" max="5" placeholder="Enter number">
+<button onclick="playGame()">Play</button>
+<p id="gameResult"></p>
+</div>
+</section>
+
+<section id="earnings">
+<h2>💰 EARNINGS TRACKER</h2>
+<div class="card">
+<p>Record your actual earnings.</p>
+<input type="number" id="income" placeholder="Enter actual income ₹">
+<button onclick="addIncome()">Add Income</button>
+<h3 id="total">Total: ₹0</h3>
+<p>Personal income tracker. Not a payment system.</p>
+</div>
+</section>
+
+<section id="account">
+<h2>👤 USER ACCOUNT</h2>
+<div class="card">
+<p id="authStatus">Please login or create an account.</p>
+
+<input type="email" id="email" placeholder="Enter Email">
+<input type="password" id="password" placeholder="Enter Password">
+
+<button onclick="signUp()">Sign Up</button>
+<button onclick="login()">Login</button>
+<button onclick="googleLogin()">Google Login</button>
+<button onclick="logout()">Logout</button>
+
+<p id="authMessage"></p>
+</div>
+</section>
+
+</main>
+</div>
+
+<footer>
+<h3>👑 RK DIGITAL WORLD 2026</h3>
+<p>Explore • Learn • Create • Grow</p>
+<p>© 2026 All Rights Reserved</p>
+</footer>
+
 <script>
-(() => {
-"use strict";
-const SUPABASE_URL="https://evbdmapmwlsmsgxuzian.supabase.co";
-// Replace with Supabase Dashboard > Project Settings > API > Publishable key (or anon public key).
-const SUPABASE_KEY="sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI";
-const FUNCTION_NAME="rk-ai-assistant";
-const $=id=>document.getElementById(id);
-const chat=$("chatMessages");
-function chatStatus(t,c=""){$("chatStatus").textContent=t;$("chatStatus").className="status "+c}
-function authStatus(t,c=""){$("authStatus").textContent=t;$("authStatus").className="status "+c}
-function addMessage(t,role){const el=document.createElement("div");el.className="message "+(role==="user"?"user":"ai");el.textContent=String(t);chat.appendChild(el);chat.scrollTop=chat.scrollHeight}
-function resetChat(text="New conversation started. How can I help you?"){chat.replaceChildren();addMessage(text,"ai")}
-if(!window.supabase?.createClient){chatStatus("Supabase library did not load. Check internet and refresh.","bad");return}
-if(SUPABASE_KEY.includes("PASTE_YOUR")){chatStatus("Setup required: add your Supabase publishable/anon public key in index.html.","bad");return}
-const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-async function sendMessage(){
- const input=$("chatInput"),btn=$("sendBtn"),message=input.value.trim();if(!message||btn.disabled)return;
- addMessage(message,"user");input.value="";btn.disabled=true;btn.textContent="Thinking...";chatStatus("Connecting to RK AI...");
- try{
-  const {data,error}=await db.functions.invoke(FUNCTION_NAME,{body:{message}});
-  if(error){let detail=error.message||"Edge Function request failed.";if(error.context){try{const raw=await error.context.text();if(raw){try{const j=JSON.parse(raw);detail=j.error||j.details||j.message||raw}catch{detail=raw}}}catch{}}throw new Error(detail)}
-  if(!data)throw new Error("Empty response from Edge Function.");
-  const answer=data.answer||data.reply||data.response||(data.candidates?.[0]?.content?.parts?.map(p=>p.text||"").join(""));
-  if(data.success===false)throw new Error(data.details||data.error||"AI function reported an error.");
-  if(!answer)throw new Error("No answer field in response. Check Edge Function response JSON.");
-  addMessage(answer,"ai");chatStatus("AI Assistant Ready","good");
- }catch(e){console.error("RK AI ERROR:",e);addMessage("Sorry! "+(e.message||"Request failed."),"ai");chatStatus("Connection Error — check Supabase Function logs.","bad")}
- finally{btn.disabled=false;btn.textContent="Send ➤";input.focus()}
+
+// SUPABASE CONFIGURATION
+
+const SUPABASE_URL =
+"https://evbdmapmwlsmsgxuzian.supabase.co";
+
+// Replace this with your Supabase Publishable / anon key.
+const SUPABASE_KEY = "sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI";
+
+const FUNCTION_NAME = "rk-ai-assistant";
+
+let db = null;
+
+if (window.supabase &&
+    SUPABASE_KEY !== "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY") {
+
+  db = window.supabase.createClient(
+    SUPABASE_URL,
+    SUPABASE_KEY
+  );
 }
-async function refreshSession(){const {data}=await db.auth.getSession();const active=!!data?.session;$("logoutBtn").hidden=!active;if(active)authStatus("Signed in: "+data.session.user.email,"good")}
-async function signUp(){const email=$("email").value.trim(),password=$("password").value;if(!email||!password)return authStatus("Enter email and password.","bad");if(password.length<6)return authStatus("Password must be at least 6 characters.","bad");$("signupBtn").disabled=true;try{const {data,error}=await db.auth.signUp({email,password});if(error)throw error;authStatus(data.session?"Signup successful. Signed in.":"Signup received. Check email if confirmation is enabled.","good");await refreshSession()}catch(e){authStatus(e.message||"Signup failed.","bad")}finally{$("signupBtn").disabled=false}}
-async function login(){const email=$("email").value.trim(),password=$("password").value;if(!email||!password)return authStatus("Enter email and password.","bad");$("loginBtn").disabled=true;try{const {error}=await db.auth.signInWithPassword({email,password});if(error)throw error;authStatus("Login successful.","good");await refreshSession()}catch(e){authStatus(e.message||"Login failed.","bad")}finally{$("loginBtn").disabled=false}}
-async function logout(){const {error}=await db.auth.signOut();authStatus(error?error.message:"Logged out.",error?"bad":"");await refreshSession()}
-$("sendBtn").addEventListener("click",sendMessage);$("chatInput").addEventListener("keydown",e=>{if(e.key==="Enter")sendMessage()});
-$("newChatBtn").addEventListener("click",()=>resetChat());$("clearChatBtn").addEventListener("click",()=>resetChat("Chat cleared."));
-$("signupBtn").addEventListener("click",signUp);$("loginBtn").addEventListener("click",login);$("logoutBtn").addEventListener("click",logout);
-db.auth.onAuthStateChange(()=>refreshSession());refreshSession();
-})();
-</script></body></html>
+
+// AI ASSISTANT
+
+function addMessage(message, type) {
+  const box = document.getElementById("chatBox");
+  const div = document.createElement("div");
+
+  div.className = "msg " + type;
+  div.textContent = message;
+
+  box.appendChild(div);
+  box.scrollTop = box.scrollHeight;
+}
+
+async function sendMessage() {
+
+  const input = document.getElementById("chatInput");
+  const button = document.getElementById("sendBtn");
+  const status = document.getElementById("chatStatus");
+
+  const message = input.value.trim();
+
+  if (!message) return;
+
+  if (!db) {
+    status.textContent = "Supabase configuration missing.";
+    return;
+  }
+
+  addMessage(message, "user");
+
+  input.value = "";
+  button.disabled = true;
+  status.textContent = "Connecting to Gemini AI...";
+
+  try {
+
+    const { data, error } = await db.functions.invoke(
+      FUNCTION_NAME,
+      {
+        body: { message: message }
+      }
+    );
+
+    if (error) {
+      throw new Error(error.message);
+    }
+
+    if (data?.error) {
+      throw new Error(data.error);
+    }
+
+    const reply = data?.reply;
+
+    if (!reply) {
+      throw new Error("Empty AI response received.");
+    }
+
+    addMessage(reply, "ai");
+    status.textContent = "AI Assistant Ready";
+
+  } catch (error) {
+
+    console.error("AI Error:", error);
+
+    addMessage(
+      "Sorry! " + error.message,
+      "ai"
+    );
+
+    status.textContent = "Connection Error";
+
+  } finally {
+    button.disabled = false;
+  }
+}
+
+function newChat() {
+  document.getElementById("chatBox").innerHTML =
+    '<div class="msg ai">Welcome to RK DIGITAL WORLD 2026! How can I help you?</div>';
+
+  document.getElementById("chatStatus").textContent =
+    "New Chat Started";
+}
+
+function clearChat() {
+  newChat();
+}
+
+// SUPABASE AUTHENTICATION
+
+async function signUp() {
+
+  if (!db) return showAuth("Supabase configuration missing.");
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) return showAuth("Enter email and password.");
+
+  const { error } = await db.auth.signUp({
+    email,
+    password,
+    options: {
+      emailRedirectTo: location.origin
+    }
+  });
+
+  showAuth(error ? error.message : "Sign up successful. Check your email if confirmation is enabled.");
+}
+
+async function login() {
+
+  if (!db) return showAuth("Supabase configuration missing.");
+
+  const email = document.getElementById("email").value.trim();
+  const password = document.getElementById("password").value;
+
+  if (!email || !password) return showAuth("Enter email and password.");
+
+  const { error } = await db.auth.signInWithPassword({
+    email,
+    password
+  });
+
+  showAuth(error ? error.message : "Login successful!");
+  updateUser();
+}
+
+async function googleLogin() {
+
+  if (!db) return showAuth("Supabase configuration missing.");
+
+  const { error } = await db.auth.signInWithOAuth({
+    provider: "google",
+    options: {
+      redirectTo: location.origin
+    }
+  });
+
+  if (error) showAuth(error.message);
+}
+
+async function logout() {
+
+  if (!db) return;
+
+  const { error } = await db.auth.signOut();
+
+  showAuth(error ? error.message : "Logged out successfully.");
+  updateUser();
+}
+
+function showAuth(message) {
+  document.getElementById("authMessage").textContent = message;
+}
+
+async function updateUser() {
+
+  if (!db) return;
+
+  const { data } = await db.auth.getUser();
+
+  const user = data.user;
+
+  document.getElementById("userStatus").textContent =
+    user ? user.email : "Guest User";
+
+  document.getElementById("authStatus").textContent =
+    user ? "Logged in: " + user.email :
+    "Please login or create an account.";
+}
+
+if (db) {
+
+  db.auth.onAuthStateChange(() => {
+    updateUser();
+  });
+
+  updateUser();
+}
+
+// GAMING
+
+function playGame() {
+
+  const guess = Number(document.getElementById("guess").value);
+  const answer = Math.floor(Math.random() * 5) + 1;
+
+  const result = document.getElementById("gameResult");
+
+  if (!Number.isInteger(guess) || guess < 1 || guess > 5) {
+    result.textContent = "Enter a number between 1 and 5.";
+    return;
+  }
+
+  result.textContent =
+    guess === answer
+      ? "🎉 Correct! You won the challenge!"
+      : "Try again! The correct number was " + answer;
+}
+
+// EARNINGS TRACKER
+
+let totalIncome = Number(
+  localStorage.getItem("rk_total_income") || 0
+);
+
+function updateIncome() {
+  document.getElementById("total").textContent =
+    "Total: ₹" + totalIncome;
+}
+
+function addIncome() {
+
+  const amount = Number(
+    document.getElementById("income").value
+  );
+
+  if (!Number.isFinite(amount) || amount <= 0) {
+    alert("Enter a valid income amount.");
+    return;
+  }
+
+  totalIncome += amount;
+
+  localStorage.setItem(
+    "rk_total_income",
+    totalIncome
+  );
+
+  document.getElementById("income").value = "";
+
+  updateIncome();
+}
+
+updateIncome();
+
+</script>
+
+</body>
+ </html>
