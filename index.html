@@ -393,7 +393,8 @@ async function sendMessage() {
     );
 
     if (error) {
-      throw new Error(error.message);
+  console.error("RK AI Error:", error);
+  throw new Error(error.message);
     }
 
     if (data?.error) {
