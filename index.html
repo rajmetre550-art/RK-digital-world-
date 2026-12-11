@@ -400,12 +400,16 @@ async function sendMessage() {
     if (data?.error) {
       throw new Error(data.error);
     }
+const reply =
+  data?.answer ||
+  data?.reply ||
+  data?.response;
 
-    const reply = data?.reply;
-
-    if (!reply) {
-      throw new Error("Empty AI response received.");
-    }
+if (!reply) {
+  console.error("AI Response:", data);
+  throw new Error("Empty AI response received.");
+  }
+    
 
     addMessage(reply, "ai");
     status.textContent = "AI Assistant Ready";
