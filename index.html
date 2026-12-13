@@ -266,11 +266,92 @@ function openLink(url) {
   window.open(url, "_blank", "noopener,noreferrer");
 }
 
-// AI CHAT
+// RK AI ASSISTANT PRO
+
+let currentChat = [];
+
+const HISTORY_KEY = "rk_ai_chat_history";
+
+function saveCurrentChat() {
+  if (!currentChat.length) return;
+
+  let history = JSON.parse(
+    localStorage.getItem(HISTORY_KEY) || "[]"
+  );
+
+  const chatId = Date.now();
+
+  history.unshift({
+    id: chatId,
+    title: currentChat[0].text.substring(0, 35),
+    messages: currentChat,
+    date: new Date().toLocaleString()
+  });
+
+  history = history.slice(0, 30);
+
+  localStorage.setItem(
+    HISTORY_KEY,
+    JSON.stringify(history)
+  );
+
+  currentChat = [];
+}
+
+function addChatControls() {
+  if (document.getElementById("rkChatControls")) return;
+
+  const chat = document.getElementById("chatBox");
+
+  const controls = document.createElement("div");
+  controls.id = "rkChatControls";
+
+  controls.style.cssText =
+    "display:flex;gap:8px;flex-wrap:wrap;margin:10px 0;";
+
+  controls.innerHTML = `
+    <button onclick="newChat()">🆕 New Chat</button>
+    <button onclick="showChatHistory()">💬 History</button>
+    <button onclick="clearChat()">🗑️ Clear Chat</button>
+  `;
+
+  chat.parentNode.insertBefore(controls, chat);
+}
+
+function addMessage(type, text) {
+  const chat = document.getElementById("chatBox");
+
+  const div = document.createElement("div");
+  div.className = "message " + type;
+  div.textContent = (type === "user" ? "You: " : "RK AI: ") + text;
+
+  chat.appendChild(div);
+
+  if (type === "bot") {
+    const copyButton = document.createElement("button");
+    copyButton.textContent = "📋 Copy";
+    copyButton.style.margin = "5px";
+
+    copyButton.onclick = async () => {
+      try {
+        await navigator.clipboard.writeText(text);
+        copyButton.textContent = "Copied!";
+      } catch {
+        copyButton.textContent = "Copy failed";
+      }
+    };
+
+    chat.appendChild(copyButton);
+  }
+
+  chat.scrollTop = chat.scrollHeight;
+}
+
 async function sendMessage() {
   const input = document.getElementById("userMessage");
   const chat = document.getElementById("chatBox");
   const status = document.getElementById("aiStatus");
+
   const message = input.value.trim();
 
   if (!message) {
@@ -283,44 +364,133 @@ async function sendMessage() {
     return;
   }
 
-  const userDiv = document.createElement("div");
-  userDiv.className = "message user";
-  userDiv.textContent = "You: " + message;
-  chat.appendChild(userDiv);
+  addChatControls();
+
+  currentChat.push({
+    type: "user",
+    text: message
+  });
+
+  addMessage("user", message);
+
   input.value = "";
-  status.textContent = "Gemini AI is responding...";
+  status.textContent = "⏳ Gemini AI is responding...";
+
+  const typing = document.createElement("div");
+  typing.className = "message bot";
+  typing.textContent = "RK AI is typing...";
+  typing.id = "rkTyping";
+
+  chat.appendChild(typing);
 
   try {
-    const {data,error} = await db.functions.invoke(FUNCTION_NAME,{
-      body:{message}
-    });
+    const { data, error } =
+      await db.functions.invoke(FUNCTION_NAME, {
+        body: {
+          message: message
+        }
+      });
 
     if (error) throw error;
-    if (data?.success === false) throw new Error(data.error || "AI request failed");
 
-    const reply = data?.reply || data?.answer || data?.response;
-    if (!reply) throw new Error("Empty AI response received.");
+    if (data?.success === false) {
+      throw new Error(data.error || "AI request failed");
+    }
 
-    const botDiv = document.createElement("div");
-    botDiv.className = "message bot";
-    botDiv.textContent = "RK AI: " + reply;
-    chat.appendChild(botDiv);
-    status.textContent = "RK AI Assistant Ready";
-  } catch(error) {
+    const reply =
+      data?.reply || data?.answer || data?.response;
+
+    if (!reply) {
+      throw new Error("Empty AI response received.");
+    }
+
+    typing.remove();
+
+    currentChat.push({
+      type: "bot",
+      text: reply
+    });
+
+    addMessage("bot", reply);
+
+    status.textContent = "✅ RK AI Assistant Ready";
+
+  } catch (error) {
+
+    typing.remove();
+
     status.textContent = "Connection Error";
-    const errorDiv = document.createElement("div");
-    errorDiv.className = "message bot";
-    errorDiv.textContent = "Sorry! " + error.message;
-    chat.appendChild(errorDiv);
+
+    addMessage("bot", "Sorry! " + error.message);
   }
 
   chat.scrollTop = chat.scrollHeight;
 }
 
-function clearChat() {
+function newChat() {
+  saveCurrentChat();
+
   document.getElementById("chatBox").innerHTML =
-    '<div class="message bot">Hello! Welcome to RK AI Assistant.</div>';
+    '<div class="message bot">Hello! Welcome to RK AI Assistant. How can I help you?</div>';
+
+  document.getElementById("aiStatus").textContent =
+    "RK AI Assistant Ready";
 }
+
+function clearChat() {
+  currentChat = [];
+
+  document.getElementById("chatBox").innerHTML =
+    '<div class="message bot">Chat cleared. Start a new conversation!</div>';
+
+  document.getElementById("aiStatus").textContent =
+    "RK AI Assistant Ready";
+}
+
+function showChatHistory() {
+  const history = JSON.parse(
+    localStorage.getItem(HISTORY_KEY) || "[]"
+  );
+
+  if (!history.length) {
+    alert("No saved chat history yet.");
+    return;
+  }
+
+  const choice = prompt(
+    history.map((item, index) =>
+      (index + 1) + ". " + item.title + " (" + item.date + ")"
+    ).join("\n") +
+    "\n\nEnter chat number to open:"
+  );
+
+  const index = Number(choice) - 1;
+
+  if (!Number.isInteger(index) || index < 0 || index >= history.length) {
+    return;
+  }
+
+  const selected = history[index];
+
+  currentChat = selected.messages;
+
+  const chat = document.getElementById("chatBox");
+  chat.innerHTML = "";
+
+  currentChat.forEach(item => {
+    addMessage(item.type, item.text);
+  });
+
+  document.getElementById("aiStatus").textContent =
+    "Previous chat loaded";
+}
+
+// Initialize chat controls
+document.addEventListener("DOMContentLoaded", addChatControls);
+
+if (document.getElementById("chatBox")) {
+  addChatControls();
+  }
 
 // AUTHENTICATION
 async function signUp() {
