@@ -3,158 +3,217 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>RK DIGITAL WORLD 2026</title>
+
+<title>RK DIGITAL WORLD 2026 | AI Assistant</title>
+
+<meta name="theme-color" content="#080808">
+<meta name="description" content="RK Digital World Advanced AI Assistant">
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-:root {
-  --gold:#f5c542;
-  --bg:#080b12;
-  --card:#151c2a;
-  --text:#ffffff;
-  --muted:#aab3c5;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
-* {box-sizing:border-box;scroll-behavior:smooth}
+
 body {
-  margin:0;
-  background:var(--bg);
-  color:var(--text);
-  font-family:Arial,sans-serif;
+    background: #080808;
+    color: white;
+    font-family: Arial, sans-serif;
+    min-height: 100vh;
 }
+
 header {
-  background:#101725;
-  padding:18px;
-  border-bottom:1px solid #55451c;
-  display:flex;
-  justify-content:space-between;
-  align-items:center;
-  flex-wrap:wrap;
+    padding: 18px;
+    text-align: center;
+    background: #101010;
+    border-bottom: 1px solid #d4af37;
 }
-.logo {
-  color:var(--gold);
-  font-size:21px;
-  font-weight:bold;
+
+header h1 {
+    color: #ffd700;
+    font-size: 23px;
 }
+
+header p {
+    color: #aaa;
+    margin-top: 7px;
+    font-size: 13px;
+}
+
 .container {
-  display:flex;
-  min-height:100vh;
+    max-width: 1000px;
+    margin: auto;
+    padding: 15px;
 }
-.sidebar {
-  width:220px;
-  background:#101725;
-  padding:15px;
+
+.topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 15px 0;
 }
-.sidebar a {
-  display:block;
-  padding:13px;
-  margin:6px 0;
-  color:white;
-  text-decoration:none;
-  border-radius:9px;
+
+.status {
+    color: #00ff99;
+    font-size: 13px;
 }
-.sidebar a:hover {
-  background:#302813;
-  color:var(--gold);
+
+button, select {
+    border: 1px solid #d4af37;
+    background: #171717;
+    color: white;
+    padding: 10px 13px;
+    border-radius: 8px;
+    cursor: pointer;
 }
-main {
-  flex:1;
-  padding:22px;
-  min-width:0;
+
+button:hover {
+    background: #29220b;
 }
-.hero {
-  background:linear-gradient(120deg,#22200f,#18243b);
-  border:1px solid #8c6c20;
-  border-radius:18px;
-  padding:35px 22px;
-  margin-bottom:25px;
+
+select {
+    max-width: 100%;
 }
-.hero h1 {color:var(--gold)}
-.hero p {color:var(--muted)}
-section {margin-bottom:35px}
-h2 {color:var(--gold)}
-.grid {
-  display:grid;
-  grid-template-columns:repeat(auto-fit,minmax(190px,1fr));
-  gap:15px;
+
+.tools {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 15px;
 }
-.card {
-  background:var(--card);
-  border:1px solid #30394a;
-  border-radius:15px;
-  padding:20px;
-  transition:.2s;
+
+.chat-box {
+    height: 55vh;
+    min-height: 320px;
+    overflow-y: auto;
+    padding: 15px;
+    background: #111;
+    border: 1px solid #333;
+    border-radius: 12px;
 }
-.card:hover {
-  border-color:var(--gold);
-  transform:translateY(-3px);
+
+.message {
+    padding: 13px;
+    margin-bottom: 13px;
+    border-radius: 10px;
+    line-height: 1.6;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
 }
-.card h3 {color:var(--gold)}
-.icon {font-size:32px}
-button {
-  background:var(--gold);
-  color:#111;
-  border:0;
-  padding:12px 18px;
-  border-radius:9px;
-  font-weight:bold;
-  cursor:pointer;
-  margin:5px 2px;
+
+.user {
+    background: #192d42;
+    border-left: 3px solid #00aaff;
+    margin-left: 12%;
 }
-button:hover {background:#ffe18a}
-input,textarea {
-  width:100%;
-  padding:13px;
-  margin:8px 0;
-  border-radius:8px;
-  border:1px solid #424c60;
-  background:#0b111c;
-  color:white;
+
+.ai {
+    background: #24200e;
+    border-left: 3px solid #ffd700;
+    margin-right: 12%;
 }
-.chatbox {
-  height:260px;
-  overflow-y:auto;
-  background:#0b111c;
-  padding:15px;
-  border-radius:12px;
-  border:1px solid #343e50;
-  margin-bottom:12px;
+
+.message strong {
+    display: block;
+    color: #ffd700;
+    margin-bottom: 5px;
 }
-.msg {
-  padding:11px;
-  margin:8px 0;
-  border-radius:9px;
-  background:#202b3c;
-  overflow-wrap:anywhere;
+
+.actions {
+    display: flex;
+    gap: 6px;
+    flex-wrap: wrap;
+    margin-top: 10px;
 }
-.user {border-left:3px solid var(--gold)}
-.ai {border-left:3px solid #42d6a4}
-.status {color:#55dca4;font-size:13px}
+
+.actions button {
+    padding: 6px 9px;
+    font-size: 12px;
+}
+
+.input-area {
+    display: flex;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+textarea {
+    flex: 1;
+    min-width: 0;
+    min-height: 52px;
+    max-height: 130px;
+    resize: vertical;
+    padding: 14px;
+    background: #151515;
+    border: 1px solid #444;
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+}
+
+#sendBtn {
+    background: #d4af37;
+    color: black;
+    font-weight: bold;
+    min-width: 75px;
+}
+
+#sendBtn:disabled {
+    opacity: .5;
+}
+
+.shortcuts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 15px;
+}
+
+.shortcuts button {
+    font-size: 12px;
+    color: #ffd700;
+}
+
 footer {
-  text-align:center;
-  padding:25px;
-  background:#101725;
-  color:var(--muted);
+    text-align: center;
+    color: #888;
+    padding: 25px 10px;
+    font-size: 12px;
 }
-.mobile-nav {display:none}
-@media(max-width:750px) {
-  .container {display:block}
-  .sidebar {display:none}
-  main {padding:13px}
-  header {gap:10px}
-  .mobile-nav {
-    display:flex;
-    overflow-x:auto;
-    background:#101725;
-    padding:10px;
-    gap:10px;
-  }
-  .mobile-nav a {
-    color:white;
-    text-decoration:none;
-    white-space:nowrap;
-    padding:8px;
-  }
+
+@media(max-width:600px) {
+    header h1 {
+        font-size: 19px;
+    }
+
+    .chat-box {
+        height: 52vh;
+    }
+
+    .input-area {
+        flex-wrap: wrap;
+    }
+
+    textarea {
+        flex-basis: 100%;
+    }
+
+    #sendBtn {
+        flex: 1;
+    }
+
+    .user {
+        margin-left: 5%;
+    }
+
+    .ai {
+        margin-right: 5%;
+    }
 }
 </style>
 </head>
@@ -162,436 +221,702 @@ footer {
 <body>
 
 <header>
-  <div class="logo">👑 RK DIGITAL WORLD 2026</div>
-  <div id="userStatus">Guest User</div>
+    <h1>👑 RK DIGITAL WORLD 2026</h1>
+    <p>ALL IN ONE SMART APP</p>
+    <p>Explore • Learn • Create • Grow</p>
 </header>
-
-<nav class="mobile-nav">
-  <a href="#home">Home</a>
-  <a href="#tools">AI Tools</a>
-  <a href="#assistant">AI Assistant</a>
-  <a href="#learning">Learning</a>
-  <a href="#business">Business</a>
-  <a href="#affiliate">Affiliate</a>
-  <a href="#gaming">Gaming</a>
-  <a href="#earnings">Earnings</a>
-  <a href="#account">Account</a>
-</nav>
 
 <div class="container">
 
-<aside class="sidebar">
-  <a href="#home">🏠 Home</a>
-  <a href="#tools">✨ AI Tools</a>
-  <a href="#assistant">🤖 AI Assistant</a>
-  <a href="#learning">📚 Learning</a>
-  <a href="#business">💼 Business</a>
-  <a href="#affiliate">🔗 Affiliate</a>
-  <a href="#gaming">🎮 Gaming</a>
-  <a href="#earnings">💰 Earnings</a>
-  <a href="#account">👤 Account</a>
-</aside>
+    <div class="topbar">
+        <div>
+            <h2 style="color:#ffd700;">🤖 RK AI Assistant</h2>
+            <div class="status" id="chatStatus">
+                ● AI Assistant Ready
+            </div>
+        </div>
 
-<main>
+        <button onclick="newChat()">＋ New Chat</button>
+    </div>
 
-<section id="home" class="hero">
-  <h1>WELCOME TO RK DIGITAL WORLD 2026</h1>
-  <h3>Explore • Learn • Create • Grow</h3>
-  <p>Your All-in-One Smart Digital Platform.</p>
-  <button onclick="document.getElementById('tools').scrollIntoView()">
-    Explore Now 🚀
-  </button>
-</section>
+    <div class="tools">
 
-<section>
-<h2>🚀 MAIN DASHBOARD</h2>
-<div class="grid">
+        <select id="language">
+            <option value="auto">🌍 Auto Detect Language</option>
+            <option value="Kannada">ಕನ್ನಡ</option>
+            <option value="English">English</option>
+            <option value="Hindi">हिन्दी</option>
+            <option value="Telugu">తెలుగు</option>
+            <option value="Tamil">தமிழ்</option>
+            <option value="Malayalam">മലയാളം</option>
+            <option value="Marathi">मराठी</option>
+            <option value="Bengali">বাংলা</option>
+            <option value="Gujarati">ગુજરાતી</option>
+            <option value="Punjabi">ਪੰਜਾਬੀ</option>
+            <option value="Urdu">اردو</option>
+            <option value="French">French</option>
+            <option value="Spanish">Spanish</option>
+            <option value="German">German</option>
+            <option value="Japanese">Japanese</option>
+            <option value="Chinese">Chinese</option>
+            <option value="Arabic">Arabic</option>
+        </select>
 
-<div class="card"><div class="icon">🤖</div><h3>AI Tools</h3><p>Explore AI Resources</p></div>
-<div class="card"><div class="icon">✨</div><h3>AI Assistant</h3><p>Chat with Gemini AI</p></div>
-<div class="card"><div class="icon">📚</div><h3>AI Learning</h3><p>Learn New Skills</p></div>
-<div class="card"><div class="icon">💼</div><h3>Online Business</h3><p>Business Resources</p></div>
-<div class="card"><div class="icon">🔗</div><h3>Affiliate Marketing</h3><p>Learn Affiliate Skills</p></div>
-<div class="card"><div class="icon">🎮</div><h3>Gaming Zone</h3><p>Play Mini Games</p></div>
-<div class="card"><div class="icon">💰</div><h3>Earnings Tracker</h3><p>Track Your Income</p></div>
+        <button onclick="startVoice()">🎤 Voice</button>
 
-</div>
-</section>
+        <button onclick="stopVoice()">🔇 Stop Voice</button>
 
-<section id="tools">
-<h2>🤖 AI TOOLS</h2>
-<div class="grid">
-<div class="card"><h3>Google Gemini</h3><p>AI Assistant</p><a href="#assistant"><button>Open</button></a></div>
-<div class="card"><h3>ChatGPT</h3><p>AI Chat Platform</p><a href="https://chatgpt.com" target="_blank"><button>Open</button></a></div>
-<div class="card"><h3>AI Design</h3><p>Creative AI Resources</p></div>
-<div class="card"><h3>Video Editing</h3><p>Video Creation Skills</p></div>
-</div>
-</section>
+        <button onclick="clearChat()">🗑️ Clear Chat</button>
 
-<section id="assistant">
-<h2>✨ RK AI ASSISTANT</h2>
-<div class="card">
-<h3>🤖 RK DIGITAL WORLD AI</h3>
-<p>Powered by Google Gemini AI</p>
-<div class="chatbox" id="chatBox">
-<div class="msg ai">
-Welcome to RK DIGITAL WORLD 2026!<br>
-I am your AI Assistant.<br>
-How can I help you today?
-</div>
-</div>
+    </div>
 
-<textarea id="chatInput" rows="2"
-placeholder="Ask me anything..."></textarea>
+    <div class="chat-box" id="chatBox">
 
-<button id="sendBtn" onclick="sendMessage()">Send ➤</button>
-<button onclick="newChat()">＋ New Chat</button>
-<button onclick="clearChat()">Clear Chat</button>
+        <div class="message ai">
+            <strong>👑 RK AI</strong>
+            ನಮಸ್ಕಾರ! Welcome to RK DIGITAL WORLD 2026.
 
-<p class="status" id="chatStatus">AI Assistant Ready</p>
-</div>
-</section>
+            I am your AI Assistant.
 
-<section id="learning">
-<h2>📚 AI LEARNING</h2>
-<div class="grid">
-<div class="card"><h3>▶️ Video Learning</h3></div>
-<div class="card"><h3>💻 Coding Skills</h3></div>
-<div class="card"><h3>🎓 Digital Skills</h3></div>
-</div>
-</section>
+            Ask me anything in your preferred language!
+        </div>
 
-<section id="business">
-<h2>💼 ONLINE BUSINESS</h2>
-<div class="grid">
-<div class="card"><h3>✍️ Blogging</h3></div>
-<div class="card"><h3>🛍️ E-Commerce</h3></div>
-<div class="card"><h3>📹 Content Creation</h3></div>
-</div>
-</section>
+    </div>
 
-<section id="affiliate">
-<h2>🔗 AFFILIATE MARKETING</h2>
-<div class="card">
-<p>Learn affiliate marketing and explore legitimate affiliate programs.</p>
-<p>Earnings depend on approved programs, sales and their terms.</p>
-</div>
-</section>
+    <div class="shortcuts">
 
-<section id="gaming">
-<h2>🎮 GAMING ZONE</h2>
-<div class="card">
-<h3>Number Challenge</h3>
-<p>Guess a number between 1 and 5.</p>
-<input type="number" id="guess" min="1" max="5" placeholder="Enter number">
-<button onclick="playGame()">Play</button>
-<p id="gameResult"></p>
-</div>
-</section>
+        <button onclick="quickAsk('Explain Artificial Intelligence')">
+            🧠 AI Learning
+        </button>
 
-<section id="earnings">
-<h2>💰 EARNINGS TRACKER</h2>
-<div class="card">
-<p>Record your actual earnings.</p>
-<input type="number" id="income" placeholder="Enter actual income ₹">
-<button onclick="addIncome()">Add Income</button>
-<h3 id="total">Total: ₹0</h3>
-<p>Personal income tracker. Not a payment system.</p>
-</div>
-</section>
+        <button onclick="quickAsk('Teach me coding step by step')">
+            💻 Coding
+        </button>
 
-<section id="account">
-<h2>👤 USER ACCOUNT</h2>
-<div class="card">
-<p id="authStatus">Please login or create an account.</p>
+        <button onclick="quickAsk('Explain online business ideas')">
+            💼 Business
+        </button>
 
-<input type="email" id="email" placeholder="Enter Email">
-<input type="password" id="password" placeholder="Enter Password">
+        <button onclick="quickAsk('Translate a sentence')">
+            🌍 Translation
+        </button>
 
-<button onclick="signUp()">Sign Up</button>
-<button onclick="login()">Login</button>
-<button onclick="googleLogin()">Google Login</button>
-<button onclick="logout()">Logout</button>
+    </div>
 
-<p id="authMessage"></p>
-</div>
-</section>
+    <div class="input-area">
 
-</main>
+        <textarea
+            id="chatInput"
+            placeholder="Ask me anything..."
+        ></textarea>
+
+        <button id="sendBtn" onclick="sendMessage()">
+            Send ➤
+        </button>
+
+    </div>
+
 </div>
 
 <footer>
-<h3>👑 RK DIGITAL WORLD 2026</h3>
-<p>Explore • Learn • Create • Grow</p>
-<p>© 2026 All Rights Reserved</p>
+    © 2026 RK DIGITAL WORLD<br>
+    Powered by Google Gemini AI
 </footer>
 
 <script>
 
+// ===================================
 // SUPABASE CONFIGURATION
+// ===================================
 
 const SUPABASE_URL =
 "https://evbdmapmwlsmsgxuzian.supabase.co";
 
-// Replace this with your Supabase Publishable / anon key.
-const SUPABASE_KEY = "sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI";
+const SUPABASE_ANON_KEY =
+"sb_publishable_2SnMISzsOQp2OJ1bA9-Vgg_yarSMgrI";
 
-const FUNCTION_NAME = "dynamic-responder";
+const FUNCTION_NAME = "rk-ai-assistant";
 
 let db = null;
 
-if (window.supabase &&
-    SUPABASE_KEY !== "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY") {
+try {
 
-  db = window.supabase.createClient(
-    SUPABASE_URL,
-    SUPABASE_KEY
-  );
+    if (
+        window.supabase &&
+        SUPABASE_ANON_KEY !==
+        "PASTE_YOUR_SUPABASE_PUBLISHABLE_KEY_HERE"
+    ) {
+
+        db = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_ANON_KEY
+        );
+
+    }
+
+} catch(error) {
+
+    console.error("Supabase initialization:", error);
+
 }
 
-// AI ASSISTANT
+// ===================================
+// CHAT HISTORY
+// ===================================
 
-function addMessage(message, type) {
-  const box = document.getElementById("chatBox");
-  const div = document.createElement("div");
+const HISTORY_KEY = "rk_ai_chat_history_2026";
 
-  div.className = "msg " + type;
-  div.textContent = message;
+let chatHistory = [];
 
-  box.appendChild(div);
-  box.scrollTop = box.scrollHeight;
+try {
+
+    chatHistory = JSON.parse(
+        localStorage.getItem(HISTORY_KEY) || "[]"
+    );
+
+    if (!Array.isArray(chatHistory)) {
+        chatHistory = [];
+    }
+
+} catch(error) {
+
+    chatHistory = [];
+
 }
+
+function saveHistory() {
+
+    try {
+
+        localStorage.setItem(
+            HISTORY_KEY,
+            JSON.stringify(chatHistory)
+        );
+
+    } catch(error) {
+
+        console.warn("Could not save chat history", error);
+
+    }
+
+}
+
+// ===================================
+// DISPLAY MESSAGE
+// ===================================
+
+function addMessage(text, type, save = true) {
+
+    const chatBox =
+    document.getElementById("chatBox");
+
+    const message =
+    document.createElement("div");
+
+    message.className =
+    "message " + type;
+
+    const title =
+    document.createElement("strong");
+
+    title.textContent =
+    type === "user" ? "👤 You" : "🤖 RK AI";
+
+    const content =
+    document.createElement("div");
+
+    content.textContent = text;
+
+    message.appendChild(title);
+    message.appendChild(content);
+
+    if(type === "ai") {
+
+        const actions =
+        document.createElement("div");
+
+        actions.className = "actions";
+
+        const copy =
+        document.createElement("button");
+
+        copy.textContent = "📋 Copy";
+
+        copy.onclick = async () => {
+
+            try {
+
+                await navigator.clipboard.writeText(text);
+                setStatus("Response copied!");
+
+            } catch(error) {
+
+                setStatus("Copy not available.");
+
+            }
+
+        };
+
+        const speak =
+        document.createElement("button");
+
+        speak.textContent = "🔊 Listen";
+
+        speak.onclick = () => speakText(text);
+
+        actions.appendChild(copy);
+        actions.appendChild(speak);
+
+        message.appendChild(actions);
+
+    }
+
+    chatBox.appendChild(message);
+
+    chatBox.scrollTop = chatBox.scrollHeight;
+
+    if(save) {
+
+        chatHistory.push({
+            text: text,
+            type: type
+        });
+
+        saveHistory();
+
+    }
+
+}
+
+// ===================================
+// LOAD HISTORY
+// ===================================
+
+function loadHistory() {
+
+    const chatBox =
+    document.getElementById("chatBox");
+
+    chatBox.innerHTML = "";
+
+    if(chatHistory.length === 0) {
+
+        addMessage(
+            "Hello! I am RK AI. How can I help you today?",
+            "ai",
+            false
+        );
+
+        return;
+
+    }
+
+    chatHistory.forEach(item => {
+
+        addMessage(
+            item.text,
+            item.type,
+            false
+        );
+
+    });
+
+}
+
+// ===================================
+// STATUS
+// ===================================
+
+function setStatus(text) {
+
+    document.getElementById(
+        "chatStatus"
+    ).textContent = "● " + text;
+
+}
+
+// ===================================
+// SEND MESSAGE
+// ===================================
 
 async function sendMessage() {
 
-  const input = document.getElementById("chatInput");
-  const button = document.getElementById("sendBtn");
-  const status = document.getElementById("chatStatus");
+    const input =
+    document.getElementById("chatInput");
 
-  const message = input.value.trim();
+    const button =
+    document.getElementById("sendBtn");
 
-  if (!message) return;
+    const message = input.value.trim();
 
-  if (!db) {
-    status.textContent = "Supabase configuration missing.";
-    return;
-  }
+    if(!message || button.disabled) return;
 
-  addMessage(message, "user");
+    if(!db) {
 
-  input.value = "";
-  button.disabled = true;
-  status.textContent = "Connecting to Gemini AI...";
+        setStatus("Supabase configuration required.");
 
-  try {
+        alert(
+            "Please add your Supabase Publishable Key."
+        );
 
-    const { data, error } = await db.functions.invoke(
-      FUNCTION_NAME,
-      {
-        body: { message: message }
-      }
-    );
+        return;
 
-    if (error) {
-  console.error("RK AI Error:", error);
-  throw new Error(error.message);
     }
 
-    if (data?.error) {
-      throw new Error(data.error);
+    addMessage(message, "user");
+
+    input.value = "";
+
+    button.disabled = true;
+
+    setStatus("Gemini AI is responding...");
+
+    try {
+
+        const language =
+        document.getElementById("language").value;
+
+        let finalMessage = message;
+
+        if(language !== "auto") {
+
+            finalMessage =
+            "Please respond in " +
+            language +
+            ". Use clear and helpful language. " +
+            "If translation is requested, translate accurately. " +
+            "User question: " +
+            message;
+
+        }
+
+        const { data, error } =
+        await db.functions.invoke(
+            FUNCTION_NAME,
+            {
+                body: {
+                    message: finalMessage
+                }
+            }
+        );
+
+        if(error) {
+
+            throw new Error(error.message);
+
+        }
+
+        if(data?.error || data?.success === false) {
+
+            throw new Error(
+                data.details ||
+                data.error ||
+                "AI request failed."
+            );
+
+        }
+
+        const reply =
+        data?.answer ||
+        data?.reply ||
+        data?.response ||
+        data?.result ||
+        data?.data?.answer ||
+        data?.data?.reply;
+
+        if(
+            typeof reply !== "string" ||
+            !reply.trim()
+        ) {
+
+            throw new Error(
+                "Empty AI response received."
+            );
+
+        }
+
+        addMessage(reply, "ai");
+
+        setStatus("AI Assistant Ready");
+
+    } catch(error) {
+
+        console.error("RK AI Error:", error);
+
+        addMessage(
+            "Sorry! " + error.message,
+            "ai"
+        );
+
+        setStatus("Connection Error");
+
+    } finally {
+
+        button.disabled = false;
+
+        input.focus();
+
     }
-const reply =
-  data?.answer ||
-  data?.reply ||
-  data?.response;
 
-if (!reply) {
-  console.error("AI Response:", data);
-  throw new Error("Empty AI response received.");
-  }
-    
-
-    addMessage(reply, "ai");
-    status.textContent = "AI Assistant Ready";
-
-  } catch (error) {
-
-    console.error("AI Error:", error);
-
-    addMessage(
-      "Sorry! " + error.message,
-      "ai"
-    );
-
-    status.textContent = "Connection Error";
-
-  } finally {
-    button.disabled = false;
-  }
 }
+
+// ===================================
+// NEW CHAT
+// ===================================
 
 function newChat() {
-  document.getElementById("chatBox").innerHTML =
-    '<div class="msg ai">Welcome to RK DIGITAL WORLD 2026! How can I help you?</div>';
 
-  document.getElementById("chatStatus").textContent =
-    "New Chat Started";
+    if(!confirm("Start a new chat?")) return;
+
+    chatHistory = [];
+
+    saveHistory();
+
+    document.getElementById(
+        "chatBox"
+    ).innerHTML = "";
+
+    addMessage(
+        "Welcome back! What would you like to ask?",
+        "ai",
+        false
+    );
+
+    setStatus("New Chat Ready");
+
 }
+
+// ===================================
+// CLEAR CHAT
+// ===================================
 
 function clearChat() {
-  newChat();
+
+    if(!confirm("Delete all saved chat history?")) return;
+
+    chatHistory = [];
+
+    saveHistory();
+
+    document.getElementById(
+        "chatBox"
+    ).innerHTML = "";
+
+    addMessage(
+        "Chat cleared. Start a new conversation!",
+        "ai",
+        false
+    );
+
+    setStatus("Chat Cleared");
+
 }
 
-// SUPABASE AUTHENTICATION
+// ===================================
+// QUICK QUESTIONS
+// ===================================
 
-async function signUp() {
+function quickAsk(question) {
 
-  if (!db) return showAuth("Supabase configuration missing.");
+    document.getElementById(
+        "chatInput"
+    ).value = question;
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+    sendMessage();
 
-  if (!email || !password) return showAuth("Enter email and password.");
+}
 
-  const { error } = await db.auth.signUp({
-    email,
-    password,
-    options: {
-      emailRedirectTo: location.origin
+// ===================================
+// VOICE INPUT
+// ===================================
+
+let recognition = null;
+
+function startVoice() {
+
+    const SpeechRecognition =
+    window.SpeechRecognition ||
+    window.webkitSpeechRecognition;
+
+    if(!SpeechRecognition) {
+
+        alert(
+            "Voice input is not supported in this browser. Try Chrome."
+        );
+
+        return;
+
     }
-  });
 
-  showAuth(error ? error.message : "Sign up successful. Check your email if confirmation is enabled.");
+    recognition = new SpeechRecognition();
+
+    recognition.continuous = false;
+
+    recognition.interimResults = false;
+
+    const language =
+    document.getElementById("language").value;
+
+    const voiceLanguages = {
+
+        Kannada: "kn-IN",
+        English: "en-IN",
+        Hindi: "hi-IN",
+        Telugu: "te-IN",
+        Tamil: "ta-IN",
+        Malayalam: "ml-IN",
+        Marathi: "mr-IN",
+        Bengali: "bn-IN",
+        Gujarati: "gu-IN",
+        Punjabi: "pa-IN",
+        Urdu: "ur-IN",
+        French: "fr-FR",
+        Spanish: "es-ES",
+        German: "de-DE",
+        Japanese: "ja-JP",
+        Chinese: "zh-CN",
+        Arabic: "ar-SA"
+
+    };
+
+    recognition.lang =
+    voiceLanguages[language] || "en-IN";
+
+    recognition.onstart = () => {
+
+        setStatus("Listening...");
+
+    };
+
+    recognition.onresult = (event) => {
+
+        document.getElementById(
+            "chatInput"
+        ).value =
+        event.results[0][0].transcript;
+
+        setStatus("Voice captured. Press Send.");
+
+    };
+
+    recognition.onerror = () => {
+
+        setStatus("Voice input error.");
+
+    };
+
+    recognition.onend = () => {
+
+        if(!document.getElementById("sendBtn").disabled) {
+
+            setStatus("AI Assistant Ready");
+
+        }
+
+    };
+
+    recognition.start();
+
 }
 
-async function login() {
+// ===================================
+// STOP VOICE
+// ===================================
 
-  if (!db) return showAuth("Supabase configuration missing.");
+function stopVoice() {
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+    if(recognition) {
 
-  if (!email || !password) return showAuth("Enter email and password.");
+        recognition.stop();
 
-  const { error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  showAuth(error ? error.message : "Login successful!");
-  updateUser();
-}
-
-async function googleLogin() {
-
-  if (!db) return showAuth("Supabase configuration missing.");
-
-  const { error } = await db.auth.signInWithOAuth({
-    provider: "google",
-    options: {
-      redirectTo: location.origin
     }
-  });
 
-  if (error) showAuth(error.message);
+    if(window.speechSynthesis) {
+
+        window.speechSynthesis.cancel();
+
+    }
+
+    setStatus("Voice Stopped");
+
 }
 
-async function logout() {
+// ===================================
+// AI VOICE RESPONSE
+// ===================================
 
-  if (!db) return;
+function speakText(text) {
 
-  const { error } = await db.auth.signOut();
+    if(!window.speechSynthesis) {
 
-  showAuth(error ? error.message : "Logged out successfully.");
-  updateUser();
+        alert("Speech is not supported in this browser.");
+
+        return;
+
+    }
+
+    window.speechSynthesis.cancel();
+
+    const speech =
+    new SpeechSynthesisUtterance(text);
+
+    const language =
+    document.getElementById("language").value;
+
+    const speechLanguages = {
+
+        Kannada: "kn-IN",
+        English: "en-IN",
+        Hindi: "hi-IN",
+        Telugu: "te-IN",
+        Tamil: "ta-IN",
+        Malayalam: "ml-IN",
+        French: "fr-FR",
+        Spanish: "es-ES",
+        German: "de-DE",
+        Japanese: "ja-JP",
+        Chinese: "zh-CN",
+        Arabic: "ar-SA"
+
+    };
+
+    speech.lang =
+    speechLanguages[language] || "en-IN";
+
+    speech.rate = 1;
+
+    window.speechSynthesis.speak(speech);
+
 }
 
-function showAuth(message) {
-  document.getElementById("authMessage").textContent = message;
-}
+// ===================================
+// ENTER TO SEND
+// ===================================
 
-async function updateUser() {
+document.getElementById(
+    "chatInput"
+).addEventListener("keydown", function(event) {
 
-  if (!db) return;
+    if(
+        event.key === "Enter" &&
+        !event.shiftKey
+    ) {
 
-  const { data } = await db.auth.getUser();
+        event.preventDefault();
 
-  const user = data.user;
+        sendMessage();
 
-  document.getElementById("userStatus").textContent =
-    user ? user.email : "Guest User";
+    }
 
-  document.getElementById("authStatus").textContent =
-    user ? "Logged in: " + user.email :
-    "Please login or create an account.";
-}
+});
 
-if (db) {
+// ===================================
+// START APPLICATION
+// ===================================
 
-  db.auth.onAuthStateChange(() => {
-    updateUser();
-  });
-
-  updateUser();
-}
-
-// GAMING
-
-function playGame() {
-
-  const guess = Number(document.getElementById("guess").value);
-  const answer = Math.floor(Math.random() * 5) + 1;
-
-  const result = document.getElementById("gameResult");
-
-  if (!Number.isInteger(guess) || guess < 1 || guess > 5) {
-    result.textContent = "Enter a number between 1 and 5.";
-    return;
-  }
-
-  result.textContent =
-    guess === answer
-      ? "🎉 Correct! You won the challenge!"
-      : "Try again! The correct number was " + answer;
-}
-
-// EARNINGS TRACKER
-
-let totalIncome = Number(
-  localStorage.getItem("rk_total_income") || 0
-);
-
-function updateIncome() {
-  document.getElementById("total").textContent =
-    "Total: ₹" + totalIncome;
-}
-
-function addIncome() {
-
-  const amount = Number(
-    document.getElementById("income").value
-  );
-
-  if (!Number.isFinite(amount) || amount <= 0) {
-    alert("Enter a valid income amount.");
-    return;
-  }
-
-  totalIncome += amount;
-
-  localStorage.setItem(
-    "rk_total_income",
-    totalIncome
-  );
-
-  document.getElementById("income").value = "";
-
-  updateIncome();
-}
-
-updateIncome();
+loadHistory();
 
 </script>
 
 </body>
- </html>
+      </html>
