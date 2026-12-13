@@ -157,10 +157,31 @@ color:var(--muted);border-top:1px solid #28364b
 <div class="message bot">Hello! Welcome to RK DIGITAL WORLD 2026. How can I help you?</div>
 </div>
 <textarea id="userMessage" placeholder="Ask me anything..."></textarea>
-<button onclick="sendMessage()">Send ➤</button>
-<button onclick="clearChat()">Clear Chat</button>
+
+<div class="voice-controls">
+  <button type="button" onclick="startVoiceInput()">🎤 Speak</button>
+  <button type="button" onclick="sendMessage()">Send ➤</button>
+  <button type="button" onclick="stopVoiceOutput()">⏹️ Stop Voice</button>
+  <button type="button" onclick="clearChat()">Clear Chat</button>
+</div>
+
+<label>
+  <input type="checkbox" id="voiceOutput" checked>
+  🔊 Read AI replies aloud
+</label>
+
+<p class="small">Powered by Google Gemini AI</p>
+
+
+
+<label>
+  <input type="checkbox" id="voiceOutput" checked>
+  🔊 Read AI replies aloud
+</label>
+
 <p class="small">Powered by Google Gemini AI</p>
 </section>
+
 
 <section id="learning" class="section">
 <h2>📚 Learning Hub</h2>
@@ -412,7 +433,7 @@ async function sendMessage() {
     });
 
     addMessage("bot", reply);
-
+speakAIReply(reply);
     status.textContent = "✅ RK AI Assistant Ready";
 
   } catch (error) {
@@ -491,7 +512,61 @@ document.addEventListener("DOMContentLoaded", addChatControls);
 if (document.getElementById("chatBox")) {
   addChatControls();
   }
+// RK AI VOICE INPUT
 
+let speechRecognition = null;
+
+function startVoiceInput() {
+const SpeechRecognition =
+window.SpeechRecognition ||
+window.webkitSpeechRecognition;
+
+if (!SpeechRecognition) {
+alert("Voice input is not supported in this browser. Try Chrome.");
+return;
+}
+
+speechRecognition = new SpeechRecognition();
+
+speechRecognition.lang = "kn-IN";
+speechRecognition.continuous = false;
+speechRecognition.interimResults = false;
+
+speechRecognition.onresult = function(event) {
+const transcript = event.results[0][0].transcript;
+document.getElementById("userMessage").value = transcript;
+};
+
+speechRecognition.onerror = function(event) {
+alert("Voice error: " + event.error);
+};
+
+speechRecognition.start();
+}
+
+// RK AI VOICE OUTPUT
+
+function speakAIReply(text) {
+if (!document.getElementById("voiceOutput")?.checked) return;
+
+if (!("speechSynthesis" in window)) {
+return;
+}
+
+window.speechSynthesis.cancel();
+
+const speech = new SpeechSynthesisUtterance(text);
+speech.lang = "kn-IN";
+speech.rate = 1;
+
+window.speechSynthesis.speak(speech);
+}
+
+function stopVoiceOutput() {
+if ("speechSynthesis" in window) {
+window.speechSynthesis.cancel();
+}
+  }
 // AUTHENTICATION
 async function signUp() {
   if (!db) return alert("Configure Supabase key first.");
