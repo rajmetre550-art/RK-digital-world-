@@ -921,6 +921,33 @@ function generateQR() {
     height: 200
   });
 }
+const downloadBtn = document.createElement("button");
+downloadBtn.textContent = "⬇️ Download QR Code";
+
+downloadBtn.onclick = function () {
+const canvas = result.querySelector("canvas");
+const img = result.querySelector("img");
+
+let imageURL = "";
+
+if (canvas) {
+imageURL = canvas.toDataURL("image/png");
+} else if (img) {
+imageURL = img.src;
+}
+
+if (!imageURL) {
+alert("Generate QR Code first!");
+return;
+}
+
+const link = document.createElement("a");
+link.href = imageURL;
+link.download = "RK-Digital-World-QR.png";
+link.click();
+};
+
+result.appendChild(downloadBtn);
 </script>
 </body>
     </html>
