@@ -651,19 +651,26 @@ async function login() {
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  const {data,error} = await db.auth.signInWithPassword({
+  if (!email || !password) {
+    alert("Enter email and password.");
+    return;
+  }
+
+  const { data, error } = await db.auth.signInWithPassword({
     email,
     password
   });
 
   if (error) {
-    alert(error.message);
+    alert("Login Error: " + error.message);
     return;
   }
 
   updateUser(data.user);
 
-}
+  alert("Welcome to RK DIGITAL WORLD 2026!");
+
+  }
 
 async function googleLogin() {
 
@@ -715,13 +722,23 @@ function updateUser(user) {
 
 async function checkSession() {
 
-  if (!db) return;
+  if (!db) {
+    console.error("Supabase is not initialized");
+    return;
+  }
 
-  const {data} = await db.auth.getSession();
+  const { data, error } = await db.auth.getSession();
+
+  if (error) {
+    console.error("Session Error:", error.message);
+    updateUser(null);
+    return;
+  }
 
   updateUser(data.session?.user || null);
 
-  db.auth.onAuthStateChange((_event,session) => {
+  db.auth.onAuthStateChange((event, session) => {
+    console.log("Auth Event:", event);
     updateUser(session?.user || null);
   });
 
