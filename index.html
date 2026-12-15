@@ -608,13 +608,11 @@ if (window.supabase && SUPABASE_ANON_KEY !== "PASTE_YOUR_SUPABASE_PUBLISHABLE_KE
   );
 
 }
-
 // AUTH
-
 async function signUp() {
 
   if (!db) {
-    alert("Please configure Supabase key first.");
+    alert("Supabase is not configured.");
     return;
   }
 
@@ -622,24 +620,30 @@ async function signUp() {
   const password = document.getElementById("password").value;
 
   if (!email || password.length < 8) {
-    alert("Enter a valid email and password (minimum 8 characters).");
+    alert("Enter valid email and password (minimum 8 characters).");
     return;
   }
 
-  const {error} = await db.auth.signUp({
+  const { data, error } = await db.auth.signUp({
     email,
     password
   });
 
   if (error) {
-    alert(error.message);
+    alert("Signup Error: " + error.message);
     return;
   }
 
-  document.getElementById("authStatus").textContent =
-  "Signup submitted. Check your email if confirmation is enabled.";
+  if (data.session) {
+    updateUser(data.user);
+    document.getElementById("authStatus").textContent = "Logged in successfully";
+  } else {
+    document.getElementById("authStatus").textContent =
+      "Account created. Please check your email or login.";
+  }
 
-}
+  }
+
 
 async function login() {
 
