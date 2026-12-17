@@ -700,7 +700,7 @@ if (error) {
   return;
 }
 
-if (data.user) {
+if (data && data.user) {
   updateUser(data.user);
   alert("Welcome to RK DIGITAL WORLD 2026!");
 }
