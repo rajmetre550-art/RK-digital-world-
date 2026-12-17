@@ -700,7 +700,56 @@ async function googleLogin() {
   if (error) alert(error.message);
 
 }
+// USER PROFILE DASHBOARD
 
+function renderProfile(user) {
+  if (!user) return;
+
+  document.getElementById("profileName").textContent =
+    user.user_metadata?.full_name ||
+    user.user_metadata?.name ||
+    user.email.split("@")[0];
+
+  document.getElementById("profileEmail").textContent =
+    user.email || "Not available";
+
+  document.getElementById("profileID").textContent =
+    user.id;
+
+  document.getElementById("profileCreated").textContent =
+    new Date(user.created_at).toLocaleDateString();
+}
+
+
+// CHANGE PASSWORD
+
+async function changePassword() {
+
+  if (!db) {
+    alert("Supabase is not configured.");
+    return;
+  }
+
+  const newPassword =
+    document.getElementById("newPassword").value;
+
+  if (newPassword.length < 8) {
+    alert("Password must be at least 8 characters.");
+    return;
+  }
+
+  const { error } = await db.auth.updateUser({
+    password: newPassword
+  });
+
+  if (error) {
+    alert("Password Error: " + error.message);
+  } else {
+    alert("Password changed successfully!");
+
+    document.getElementById("newPassword").value = "";
+  }
+  }
 async function logout() {
 
   if (!db) return;
@@ -717,7 +766,7 @@ async function logout() {
 }
 
 function updateUser(user) {
-
+renderProfile(data.user);
   const status = document.getElementById("userStatus");
   const auth = document.getElementById("authStatus");
 
