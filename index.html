@@ -539,23 +539,45 @@ footer {
 
 <div class="card">
 
+<h3>🔐 Login / Signup</h3>
+
+<input type="email" id="email"
+placeholder="Email Address">
+
+<input type="password" id="password"
+placeholder="Password"
+autocomplete="current-password">
+
+<button onclick="signUp()">Sign Up</button>
+
+<button onclick="login()">Login</button>
+
+<button onclick="forgotPassword()">
+Forgot Password?
+</button>
+
+<button onclick="googleLogin()">
+Google Login
+</button>
+
+<hr>
+
 <h3>👤 User Profile</h3>
 
-<p><b>Name:</b> <span id="profileName">Guest User</span></p>
+<p>Name: <span id="profileName">Guest User</span></p>
 
-<p><b>Email:</b> <span id="profileEmail">Not logged in</span></p>
+<p>Email: <span id="profileEmail">Not logged in</span></p>
 
-<p><b>User ID:</b> <span id="profileID">---</span></p>
+<p>User ID: <span id="profileID">---</span></p>
 
-<p><b>Account Created:</b> 
+<p>Account Created:
 <span id="profileCreated">---</span></p>
 
 <hr>
 
 <h3>🔐 Account Security</h3>
 
-<input 
-type="password"
+<input type="password"
 id="newPassword"
 placeholder="Enter New Password"
 autocomplete="new-password">
@@ -564,16 +586,15 @@ autocomplete="new-password">
 🔑 Change Password
 </button>
 
-<hr>
-
-<button onclick="logout()">🚪 Logout</button>
+<button onclick="logout()">
+🚪 Logout
+</button>
 
 <p id="authStatus" class="status">
 Not logged in
 </p>
 
 </div>
-
 </section>
 <script>
 
