@@ -675,52 +675,41 @@ async function signUp() {
 
 async function login() {
 
-  if (!db) {
-    alert("Supabase is not configured.");
-    return;
-  }
-
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
-
-  if (!email || !password) {
-    alert("Enter email and password.");
-    return;
-  }
-
-  const { data, error } = await db.auth.signInWithPassword({
-    email,
-    password
-  });
-
-  if (error) {
-    alert("Login Error: " + error.message);
-    return;
-  }
-
-  updateUser(data.user);
-
-  alert("Welcome to RK DIGITAL WORLD 2026!");
-
-  }
-
-async function googleLogin() {
-
-  if (!db) {
-    alert("Supabase is not configured.");
-    return;
-  }
-
-  const {error} = await db.auth.signInWithOAuth({
-    provider:"google",
-    options:{
-      redirectTo:window.location.origin
-    }
-  });
-
-  if (error) alert(error.message);
-
+if (!db) {
+alert("Supabase is not configured.");
+return;
 }
+
+const email = document.getElementById("email").value.trim();
+const password = document.getElementById("password").value;
+
+if (!email || !password) {
+alert("Enter email and password.");
+return;
+}
+
+try {
+
+const { data, error } = await db.auth.signInWithPassword({
+  email: email,
+  password: password
+});
+
+if (error) {
+  alert("Login Error: " + error.message);
+  return;
+}
+
+if (data.user) {
+  updateUser(data.user);
+  alert("Welcome to RK DIGITAL WORLD 2026!");
+}
+
+} catch (error) {
+alert("Login failed: " + error.message);
+}
+
+  }
 // USER PROFILE DASHBOARD
 
 function renderProfile(user) {
@@ -1084,11 +1073,6 @@ document.getElementById("profileCreated").textContent = "---";
 }
 
 });
-
-</script>
-</body>
-</html>
-
 </script>
 </body>
 </html>
