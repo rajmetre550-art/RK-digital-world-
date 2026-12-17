@@ -546,7 +546,9 @@ footer {
 <button onclick="signUp()">Sign Up</button>
 
 <button onclick="login()">Login</button>
-
+<button onclick="forgotPassword()">
+  Forgot Password?
+</button>
 <button onclick="googleLogin()">Google Login</button>
 
 <button onclick="logout()">Logout</button>
@@ -969,6 +971,29 @@ link.click();
 };
 
 result.appendChild(downloadBtn);
+// Existing JavaScript code
+
+
+async function forgotPassword() {
+  const email = document.getElementById("email").value.trim();
+
+  if (!email) {
+    alert("Please enter your email address.");
+    return;
+  }
+
+  const { error } = await db.auth.resetPasswordForEmail(email, {
+    redirectTo: window.location.origin
+  });
+
+  if (error) {
+    alert("Error: " + error.message);
+  } else {
+    alert("Password reset link sent. Please check your email.");
+  }
+}
+
+</script>
 </script>
 </body>
     </html>
