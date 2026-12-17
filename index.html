@@ -535,41 +535,46 @@ footer {
 
 <section id="account" class="section">
 
-<h2>🔐 Account</h2>
+<h2>👑 My Account Dashboard</h2>
 
 <div class="card">
 
-<input type="email" id="email" placeholder="Email Address">
+<h3>👤 User Profile</h3>
 
-<input type="password" id="password" placeholder="Password" autocomplete="current-password">
+<p><b>Name:</b> <span id="profileName">Guest User</span></p>
 
-<button onclick="signUp()">Sign Up</button>
+<p><b>Email:</b> <span id="profileEmail">Not logged in</span></p>
 
-<button onclick="login()">Login</button>
-<button onclick="forgotPassword()">
-  Forgot Password?
+<p><b>User ID:</b> <span id="profileID">---</span></p>
+
+<p><b>Account Created:</b> 
+<span id="profileCreated">---</span></p>
+
+<hr>
+
+<h3>🔐 Account Security</h3>
+
+<input 
+type="password"
+id="newPassword"
+placeholder="Enter New Password"
+autocomplete="new-password">
+
+<button onclick="changePassword()">
+🔑 Change Password
 </button>
-<button onclick="googleLogin()">Google Login</button>
 
-<button onclick="logout()">Logout</button>
+<hr>
 
-<p id="authStatus" class="status">Not logged in</p>
+<button onclick="logout()">🚪 Logout</button>
+
+<p id="authStatus" class="status">
+Not logged in
+</p>
 
 </div>
 
 </section>
-
-</main>
-
-<footer>
-<h3>👑 RK DIGITAL WORLD 2026</h3>
-<p>Explore • Learn • Create • Grow</p>
-<br>
-<p>© 2026 RK DIGITAL WORLD. All Rights Reserved.</p>
-<br>
-<p>Privacy • Security • Digital Learning</p>
-</footer>
-
 <script>
 
 // NAVIGATION
