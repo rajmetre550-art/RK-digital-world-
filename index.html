@@ -1046,7 +1046,27 @@ async function forgotPassword() {
     alert("Password reset link sent. Please check your email.");
   }
 }
+// Existing JavaScript functions
 
+// AUTO PROFILE UPDATE
+db.auth.onAuthStateChange((event, session) => {
+
+  const user = session?.user;
+
+  if (user) {
+    renderProfile(user);
+  } else {
+    document.getElementById("profileName").textContent = "Guest User";
+    document.getElementById("profileEmail").textContent = "Not logged in";
+    document.getElementById("profileID").textContent = "---";
+    document.getElementById("profileCreated").textContent = "---";
+  }
+
+});
+
+</script>
+</body>
+</html>
 </script>
 
 </body>
