@@ -893,98 +893,113 @@ let db = null;
 
 const $ = id => document.getElementById(id);
 
-
 /* =====================================
-   2. NAVIGATION
+   2. SUPABASE INITIALIZATION
 ===================================== */
 
-function showSection(id){
+function initializeSupabase() {
 
-const section = $(id);
+    const status = $("connectionStatus");
 
-if(!section) return;
+    if (
+        !window.supabase ||
+        !SUPABASE_PUBLIC_KEY ||
+        SUPABASE_PUBLIC_KEY === "PASTE_YOUR_SUPABASE_PUBLIC_ANON_KEY_HERE"
+    ) {
+        if(status) {
+            status.innerText = "● Supabase Configuration Required";
+        }
+        return;
+    }
 
-document.querySelectorAll(".section")
-.forEach(s => s.classList.remove("active"));
+    try {
 
-section.classList.add("active");
+        db = window.supabase.createClient(
+            SUPABASE_URL,
+            SUPABASE_PUBLIC_KEY
+        );
 
-document.querySelectorAll("nav button")
-.forEach(b => {
-b.classList.toggle("active",b.dataset.section===id);
-});
+        if(status) {
+            status.innerText = "● Supabase Initialized";
+        }
 
-window.scrollTo({top:0,behavior:"smooth"});
+    } catch(error) {
 
-}
+        console.error(error);
 
-document.querySelectorAll("[data-section]")
-.forEach(button => {
-button.addEventListener("click",()=>{
-showSection(button.dataset.section);
-});
-});
-
-document.querySelectorAll("[data-go]")
-.forEach(button => {
-button.addEventListener("click",e=>{
-e.preventDefault();
-showSection(button.dataset.go);
-});
-});
-
-
-<!-- ===================================
-     SUPABASE INITIALIZATION
-=================================== -->
-
-<script>
-const SUPABASE_URL =
-"https://evbdmapmwlsmsgxuzian.supabase.co";
-
-const SUPABASE_KEY =
-"PASTE_YOUR_SUPABASE_PUBLIC_ANON_KEY_HERE";
-
-let db = null;
-
-if (window.supabase &&
-    SUPABASE_KEY !== "PASTE_YOUR_SUPABASE_PUBLIC_ANON_KEY_HERE") {
-
-    db = window.supabase.createClient(
-        SUPABASE_URL,
-        SUPABASE_KEY
-    );
-
-    document.getElementById("connectionStatus").innerText =
-    "● Supabase Connected";
-
-} else {
-
-    document.getElementById("connectionStatus").innerText =
-    "● Supabase Configuration Required";
+        if(status) {
+            status.innerText = "● Supabase Error";
+        }
+    }
 }
 
 
-// ===================================
-// NAVIGATION
-// ===================================
+/* =====================================
+   3. NAVIGATION
+===================================== */
 
 function showSection(id) {
 
-    document.querySelectorAll(".section").forEach(section => {
-        section.classList.remove("active");
-    });
+    const section = $(id);
 
-    const selected = document.getElementById(id);
-
-    if (selected) {
-        selected.classList.add("active");
+    if(!section) {
+        console.error("Section not found:",id);
+        return;
     }
 
-    window.scrollTo(0,0);
+    document.querySelectorAll(".section")
+    .forEach(s => s.classList.remove("active"));
+
+    section.classList.add("active");
+
+    document.querySelectorAll("nav button")
+    .forEach(b => {
+        b.classList.toggle(
+            "active",
+            b.dataset.section === id
+        );
+    });
+
+    window.scrollTo({
+        top:0,
+        behavior:"smooth"
+    });
 }
 
 
+/* =====================================
+   4. NAVIGATION EVENTS
+===================================== */
+
+document.addEventListener("DOMContentLoaded",function(){
+
+    document.querySelectorAll("[data-section]")
+    .forEach(button => {
+
+        button.addEventListener("click",function(){
+
+            showSection(this.dataset.section);
+
+        });
+
+    });
+
+    document.querySelectorAll("[data-go]")
+    .forEach(button => {
+
+        button.addEventListener("click",function(e){
+
+            e.preventDefault();
+
+            showSection(this.dataset.go);
+
+        });
+
+    });
+
+    initializeSupabase();
+
+});
 // ===================================
 // SIGNUP
 // ===================================
